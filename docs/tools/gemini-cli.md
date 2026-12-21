@@ -46,8 +46,8 @@ Pause and ask for human approval before the agent:
 ## Recommended starter brief
 
 ```text
-Goal: <one specific change>
-Allowed files: <explicit paths or directories>
+Goal: describe one specific change
+Allowed files: list explicit paths or directories
 Do not: change secrets, repository settings, CI credentials, or unrelated files.
 Before editing: inspect the relevant code and propose a short plan.
 Verification: run the repository's documented tests and report exact commands and results.
