@@ -5,7 +5,7 @@ description: "Use when CI fails after an agent change. Reproduce the failing ite
 
 # CI Red-to-Green Reproducer
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/19-ci-red-to-green.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/19-ci-red-to-green.md
 
 ## Goal
 

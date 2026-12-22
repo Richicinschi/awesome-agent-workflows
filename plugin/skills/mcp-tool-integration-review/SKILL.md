@@ -5,7 +5,7 @@ description: "Use when adding or changing an MCP server, tool, plugin, or extern
 
 # MCP and Tool Integration Review
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/37-mcp-tool-integration-review.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/37-mcp-tool-integration-review.md
 
 ## Goal
 

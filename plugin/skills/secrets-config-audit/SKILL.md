@@ -5,7 +5,7 @@ description: "Use before public release, CI setup, deployment, or repository han
 
 # Secrets and Config Audit
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/38-secrets-config-audit.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/38-secrets-config-audit.md
 
 ## Goal
 

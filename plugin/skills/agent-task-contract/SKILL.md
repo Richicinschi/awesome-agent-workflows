@@ -5,7 +5,7 @@ description: "Use before delegating a task to an AI agent. Give the agent a brie
 
 # Agent Task Contract and Scope Box
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/12-agent-task-contract.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/12-agent-task-contract.md
 
 ## Goal
 
@@ -71,7 +71,7 @@ Report:
 ## Failure modes
 
 - **Context the agent never had.** The brief leans on your conversation, so the agent fills the gaps with guesses.
-- **An inferred edit list.** A list written from memory can come out too narrow, and the gap shows only after the agents finish. A case where that happened four times is in [Parallel Agent Development](https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/02-parallel-agent-development.md).
+- **An inferred edit list.** A list written from memory can come out too narrow, and the gap shows only after the agents finish. A case where that happened four times is told in [Parallel Agent Development](https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/02-parallel-agent-development.md).
 - **A silent scope box.** Nothing forbids git operations or builds in a shared checkout, so a well-meaning agent commits, stashes or rebuilds under other live sessions.
 - **Trusting the summary.** A success report can hide a skipped file; only the files on disk show it. The skipped spec file is told in [Parallel Agent Development](https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/02-parallel-agent-development.md).
 - **Re-teaching by message.** A correction sent in chat helps one agent; the next agent repeats the mistake.

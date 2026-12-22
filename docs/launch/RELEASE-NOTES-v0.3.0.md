@@ -11,6 +11,7 @@ Highlights:
   - [A guardrail built for one agent became a 90% false alarm at ten](../../examples/field-story-one-guardrail-ten-agents.md)
   - [Eight ways a green test suite proved nothing](../../examples/field-story-tests-that-cannot-fail.md)
   - [When the verification evidence itself was wrong](../../examples/field-story-verification-evidence-lied.md)
+  - The first two titles were corrected in v0.5.0, because the pages did not carry them.
 - Links every worked example to the workflow cards that prevent its failure.
 
 Want to contribute? Issue #10 is open for more real agent failure stories, and the [curation policy](../curation-policy.md) explains what fits.

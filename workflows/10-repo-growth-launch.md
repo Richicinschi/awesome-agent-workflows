@@ -1,6 +1,6 @@
 # Repo Growth Launch
 
-> **Status: field-tested.** Drawn from this repository's own history: built fast, left unpromoted for four months, then audited and prepared for launch in October 2026 (the launch outcome is not yet known).
+> **Status: candidate.** Not yet proven by a launch. Drawn from this repository's own history: built fast, left unpromoted for four months, then audited and prepared for launch in October 2026 (the launch outcome is not yet known).
 
 ## Trigger
 
@@ -8,7 +8,7 @@ A public repository needs people to find it, or it has sat with no traffic and y
 
 ## Goal
 
-Content that holds up when a visitor clicks through, one tailored submission per venue that follows that venue's rules, a contribution path that gets fast replies, and every public action taken by the human maintainer. No fake engagement of any kind. The plan and copy for this repo live in the [Ethical Growth Plan](../docs/launch/GROWTH-PLAN.md) and the [Posting Checklist](../docs/launch/POSTING-CHECKLIST.md).
+Content that holds up when a visitor clicks through, one tailored submission per venue that follows that venue's rules, a contribution path that gets fast replies, and every public action taken by the human maintainer. No fake engagement of any kind.
 
 ## Agent brief
 
@@ -51,7 +51,7 @@ Output:
 4. **Read every venue's rules and write them down.** Rules differ a lot. Some lists take a PR with a one-line entry and a disclosure such as "I maintain it". Some take recommendations only from a human through their web issue form, never from a CLI or an agent, and restrict accounts that ignore this. Some require a minimum repo age or star count. Show HN on Hacker News is for things people can try and excludes reading material and lists, so a docs repo goes in as a normal link to its strongest page. Some subreddits require minimum account karma and a specific flair.
 5. **Write one tailored submission per venue.** Use the venue's format and disclosure. Include the repo link once and ask a specific question. Never mass-post the same text.
 6. **Make the contribution path real and answer fast.** Label small, concrete issues "good first issue"; that is where outside contributors start. Reply within days, not months. Slow review is a cost paid by the people who showed up.
-7. **Hold inbound links to your own curation policy.** A link to a storefront with no operational content gets declined, politely, with a constructive alternative such as contributing a worked example. Cite the [curation policy](../docs/curation-policy.md) and do not name or shame anyone.
+7. **Hold inbound links to your own curation policy.** A link to a storefront with no operational content gets declined, politely, with a constructive alternative such as contributing a worked example. Cite that policy and do not name or shame anyone.
 8. **Thank contributors by handle in the release notes.** A mention by handle notifies each contributor.
 9. **Hand every public action to the human, one venue at a time.** The agent prepares drafts and checklists. The maintainer posts, submits forms, opens list PRs and replies. Posting in one place at a time keeps replies answerable.
 10. **Log what happens and watch the stop conditions.** For each post, record venue, link, whether it stayed up, replies and issues opened. Slow down if posts are removed, replies show the pitch is unclear, or replies cannot be handled promptly.
@@ -87,8 +87,10 @@ Every public action belongs to the maintainer: posts, comments, PRs to curated l
 - This repository was generated in about an hour, after a search of GitHub for topics with high star ceilings. Its launch plan and post copy were written but never posted. Four months later it had 0 stars and 0 views in 14 days. Promotion, not polish, was the bottleneck.
 - Even so, every useful outside contribution arrived through issues labelled "good first issue", and those PRs targeted exactly those issues. Reviewing them took months, and that delay was a real cost.
 - An audit before promotion found that all 40 original workflow cards came from two templates: 30 shared one body word for word, the other 10 another. This card was rewritten from the repo's real launch as part of fixing that.
+- The unused plan and post copy were removed in December 2026. They are still in the git history and in [release v0.4.0](https://github.com/Richicinschi/awesome-agent-workflows/tree/v0.4.0/docs/launch). The rules for links are in the [curation policy](../docs/curation-policy.md).
+- Two submissions to curated lists went out in October 2026. One was merged the next day. The other was closed in November: the list wants to see some use by the community first, and this repository had 1 star.
 - One vendor account posted the same resource link to more than ten curated lists, this one included. It was declined under the curation policy (a storefront with no operational content), with a constructive alternative offered.
-- The outcome of this launch is not yet known. Nothing on this card claims a result.
+- No post has gone out yet, so the outcome of a launch is not known. Nothing on this card claims a result.
 
 ## Related workflows
 

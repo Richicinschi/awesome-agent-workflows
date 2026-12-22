@@ -1,33 +1,32 @@
 # Awesome Agent Workflows
 
-> Copy-pasteable workflows for shipping real work with AI coding agents, CLI agents, and autonomous development tools.
+**How one person runs up to ten coding agents at once, what broke, and the checks that catch it now.** 13 workflow cards from real work, for Claude Code, Codex CLI and other coding agents.
 
-[![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+What broke:
 
-![Awesome Agent Workflows banner](assets/banner.svg)
+- [Ways a green test suite proved nothing](examples/field-story-tests-that-cannot-fail.md). You could delete two parts of a points total, and no test went red.
+- [When the verification evidence itself was wrong](examples/field-story-verification-evidence-lied.md). 17 tests turned into skips, and the suite still said "857 passed".
+- [A guardrail built for one agent blamed everyone at ten](examples/field-story-one-guardrail-ten-agents.md). It stopped sessions over files that belonged to other agents.
 
-AI agents are powerful, but most examples stop at toy prompts. This repo collects **operational workflows**: how to hand off a task, constrain an agent, verify its work, recover when it drifts, and ship without trusting vibes.
+Put the cards into Claude Code:
 
-This is not an agent framework. It is not a prompt dump. It is a library of practical operating procedures for people using Claude Code, Codex CLI, Cursor agents, Aider, OpenCode, Gemini-style agents, local agents, LangGraph/CrewAI systems, or custom tool-using assistants.
+```text
+/plugin install agent-workflows --marketplace Richicinschi/awesome-agent-workflows
+```
 
-**Every card says how far it has been proven.** 14 are **field-tested**, distilled from running up to ten coding-agent sessions at once in a one-person studio. 1 is a reviewed **candidate**. 26 are still **drafts** on a generic template. Turning a draft into a real card is the most useful contribution: see [CONTRIBUTING](CONTRIBUTING.md).
+| Your situation | Card |
+| --- | --- |
+| The agent says it is done, and you do not trust it | [Fresh-Context Code Review](workflows/04-fresh-context-code-review.md) |
+| The request is vague | [Spec to Plan](workflows/01-spec-to-plan.md) |
+| The agent added tests, and you do not trust them | [Agent-Generated Test Review](workflows/41-agent-generated-test-review.md) (not used on real work yet) |
+| The agent fixed a bug | [Regression-Test-First Bug Fix](workflows/13-regression-test-first-bugfix.md) |
+| The check is red, or green for the wrong reason | [CI Red-to-Green Reproducer](workflows/19-ci-red-to-green.md) |
+| Several agents work at once | [Parallel Agent Development](workflows/02-parallel-agent-development.md) and [Git Worktree Agent Lanes](workflows/35-git-worktree-agent-lanes.md) |
+| You hand off a task or a long session | [Agent Task Contract](workflows/12-agent-task-contract.md) and [Context Compaction and Handoff](workflows/36-context-compaction-handoff.md) |
+| You want to install a skill or an MCP server | [MCP and Tool Integration Review](workflows/37-mcp-tool-integration-review.md) |
+| You are about to make a repository public | [Secrets and Config Audit](workflows/38-secrets-config-audit.md) |
 
-**Search and filter every card at [richicinschi.github.io/awesome-agent-workflows](https://richicinschi.github.io/awesome-agent-workflows/).**
-
-## Start here by situation
-
-- **I have a vague feature request** → [Spec → Plan → Implementation](workflows/01-spec-to-plan.md)
-- **I want to run agents in parallel** → [Parallel Agent Development](workflows/02-parallel-agent-development.md) + [Git Worktree Agent Lanes](workflows/35-git-worktree-agent-lanes.md)
-- **The agent says it fixed a bug, but I do not trust it** → [Regression-Test-First Bug Fix](workflows/13-regression-test-first-bugfix.md) + [Fresh-Context Code Review](workflows/04-fresh-context-code-review.md)
-- **An agent added tests, but I do not trust the coverage** → [Agent-Generated Test Review](workflows/41-agent-generated-test-review.md)
-- **CI failed after an agent change** → [CI Red-to-Green Reproducer](workflows/19-ci-red-to-green.md)
-- **Tests are flaky** → [Flaky Test Burn-Down](workflows/20-flaky-test-burndown.md)
-- **I am about to merge AI-generated code** → [Agent Patch Intake Triage](workflows/16-patch-intake-triage.md) + [Fresh-Context Code Review](workflows/04-fresh-context-code-review.md)
-- **I am changing APIs or schemas** → [API Contract Change Lockstep](workflows/18-api-contract-lockstep.md)
-- **I am doing a public release** → [Release Runbook](workflows/07-release-runbook.md) + [Secrets and Config Audit](workflows/38-secrets-config-audit.md)
-- **I am launching a public repo** → [Repo Growth Launch](workflows/10-repo-growth-launch.md)
-- **A long session is about to compact or hand off** → [Context Compaction and Handoff](workflows/36-context-compaction-handoff.md)
+**Where this comes from.** The first version was generated in about an hour in June 2026. In October, 14 cards were rewritten from real work, with Claude's help, and each of them says what happened. 13 of them count as field-tested. The other cards are 2 candidates and 26 drafts, and they say so. All of them are in the [catalog](docs/WORKFLOW-CATALOG.md).
 
 ## Quick start
 
@@ -52,15 +51,9 @@ Start with [`templates/agent-brief.md`](templates/agent-brief.md), then browse t
 
 ## Install as agent skills
 
-The field-tested and candidate cards also ship as skills, so your agent can follow a workflow without you pasting it.
+The field-tested cards also ship as skills, so your agent can follow a workflow without you pasting it.
 
-**Claude Code** (2.1.275 or later):
-
-```text
-/plugin install agent-workflows --marketplace Richicinschi/awesome-agent-workflows
-```
-
-On older versions, run `/plugin marketplace add Richicinschi/awesome-agent-workflows`, then `/plugin install agent-workflows@awesome-agent-workflows`. Start a workflow with, for example, `/agent-workflows:fresh-context-code-review`.
+**Claude Code:** the line at the top of this page needs version 2.1.275 or later. On older versions, run `/plugin marketplace add Richicinschi/awesome-agent-workflows`, then `/plugin install agent-workflows@awesome-agent-workflows`. Start a workflow with, for example, `/agent-workflows:fresh-context-code-review`.
 
 **Codex CLI and other agents that read `SKILL.md`:** copy the folders in [`plugin/skills/`](plugin/skills/) into `~/.agents/skills/`, or into `.agents/skills/` inside your repo.
 
@@ -68,7 +61,7 @@ The skills are generated from the cards by `scripts/build_skills.py`, so the car
 
 ## Workflow library
 
-The library has **41 workflow cards**. Start with the field-tested ones:
+The 13 field-tested cards:
 
 - [Spec → Plan → Implementation](workflows/01-spec-to-plan.md): drill a vague request into a decision-resolved spec before any code.
 - [Agent Task Contract and Scope Box](workflows/12-agent-task-contract.md): delegate with goal, scope, non-goals, verification and stop conditions.
@@ -83,9 +76,8 @@ The library has **41 workflow cards**. Start with the field-tested ones:
 - [MCP and Tool Integration Review](workflows/37-mcp-tool-integration-review.md): scan and review a tool or skill before an agent may load it.
 - [Secrets and Config Audit](workflows/38-secrets-config-audit.md): audit the whole git history before a public push.
 - [Research Brief](workflows/08-research-brief.md): design the search so it can find what would prove you wrong.
-- [Repo Growth Launch](workflows/10-repo-growth-launch.md): launch a public repo honestly, written from this repo's own launch.
 
-The other cards, with their status, are in the [catalog](docs/WORKFLOW-CATALOG.md). For machine-readable metadata, including each card's status and the evidence that proves it worked (for drafts, the target a rewrite must meet), see [`agent-workflows.json`](agent-workflows.json).
+The other cards, with their status, are in the [catalog](docs/WORKFLOW-CATALOG.md). You can search all of them at [richicinschi.github.io/awesome-agent-workflows](https://richicinschi.github.io/awesome-agent-workflows/). Turning a draft into a real card is the most useful contribution: see [CONTRIBUTING](CONTRIBUTING.md). For machine-readable metadata, including each card's status and the evidence that proves it worked (for drafts, the target a rewrite must meet), see [`agent-workflows.json`](agent-workflows.json).
 
 ## Tool adapters
 
@@ -93,9 +85,10 @@ Use the same workflows with different agents:
 
 - [Claude Code](docs/tools/claude-code.md)
 - [Codex CLI](docs/tools/codex-cli.md)
-- [Cursor agents](docs/tools/cursor.md)
+- [Cursor, now Grok Build](docs/tools/cursor.md)
 - [Aider](docs/tools/aider.md)
 - [OpenCode](docs/tools/opencode.md)
+- [Gemini CLI](docs/tools/gemini-cli.md)
 - [GitHub Copilot CLI](docs/tools/copilot-cli.md)
 - [Local/self-hosted agents](docs/tools/local-agents.md)
 - [Agent tool comparison matrix](docs/tools/comparison-matrix.md)
@@ -111,8 +104,8 @@ Use the same workflows with different agents:
 
 Real incidents from a one-person studio running up to ten coding-agent sessions at once, each with the guardrail that came out of it:
 
-- [A guardrail built for one agent became a 90% false alarm at ten](examples/field-story-one-guardrail-ten-agents.md): why hub-wide checks break under parallel agents, and the recency rule that fixed it.
-- [Eight ways a green test suite proved nothing](examples/field-story-tests-that-cannot-fail.md): tests that could not fail, every one caught by review or mutation testing, none by the suite.
+- [A guardrail built for one agent blamed everyone at ten](examples/field-story-one-guardrail-ten-agents.md): why hub-wide checks break under parallel agents, and the recency rule that fixed it.
+- [Ways a green test suite proved nothing](examples/field-story-tests-that-cannot-fail.md): code you could delete without a test going red, found by review and not by the suite.
 - [When the verification evidence itself was wrong](examples/field-story-verification-evidence-lied.md): pipes that ate exit codes, swallowed summaries, and 17 tests that silently became skips.
 
 ## What makes a workflow good?
@@ -139,14 +132,10 @@ Good contributions include:
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/curation-policy.md`](docs/curation-policy.md) before opening a PR.
 
-## Public launch plan
-
-The ethical growth plan lives in [`docs/launch/GROWTH-PLAN.md`](docs/launch/GROWTH-PLAN.md). It explicitly avoids paid, fake, or bot engagement. If this repo helps, share it with people building with agents and star it so others can find it.
-
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
 
 ## Disclaimer
 
-This repository is community-maintained and not affiliated with Anthropic, OpenAI, Cursor, Aider, SST/OpenCode, LangChain, CrewAI, or any other vendor mentioned here.
+This repository is community-maintained and not affiliated with Anthropic, Google, OpenAI, Cursor, xAI, Aider, OpenCode, LangChain, CrewAI, or any other vendor mentioned here.
