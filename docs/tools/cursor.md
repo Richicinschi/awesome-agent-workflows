@@ -1,4 +1,6 @@
-# Cursor agents
+# Cursor, now Grok Build
+
+Cursor is now called Grok Build, and its old documentation address leads to the new one (checked on 22 December 2026).
 
 Paste the workflow into the chat or agent instruction, then pin relevant files before execution.
 
@@ -21,4 +23,4 @@ Use the selected workflow exactly. Stay within the allowed files. Record evidenc
 
 ## Official reference
 
-- [Cursor official docs](https://docs.cursor.com/)
+- [Grok Build official docs](https://docs.grok.com/build)

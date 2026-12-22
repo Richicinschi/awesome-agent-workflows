@@ -21,4 +21,4 @@ Use the selected workflow exactly. Stay within the allowed files. Record evidenc
 
 ## Official reference
 
-- [Claude Code official docs](https://docs.anthropic.com/en/docs/claude-code)
+- [Claude Code official docs](https://code.claude.com/docs/en/overview)

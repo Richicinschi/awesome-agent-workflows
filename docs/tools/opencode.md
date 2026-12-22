@@ -21,4 +21,4 @@ Use the selected workflow exactly. Stay within the allowed files. Record evidenc
 
 ## Official reference
 
-- [OpenCode repository](https://github.com/sst/opencode)
+- [OpenCode repository](https://github.com/anomalyco/opencode)

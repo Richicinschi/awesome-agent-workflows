@@ -18,7 +18,6 @@ REQUIRED = [
     "SECURITY.md",
     "docs/WORKFLOW-CATALOG.md",
     "docs/curation-policy.md",
-    "docs/launch/GROWTH-PLAN.md",
     "templates/agent-brief.md",
     "templates/workflow-card.md",
     "plugin/README.md",

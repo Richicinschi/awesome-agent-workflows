@@ -1,4 +1,4 @@
-# Field Story: A Guardrail Built for One Agent Became a 90% False Alarm at Ten
+# Field Story: A Guardrail Built for One Agent Blamed Everyone at Ten
 
 > **Field-tested.** Observed in July 2026 in a one-person studio that runs up to ten coding-agent sessions at once from one workspace holding about 26 git repositories.
 
@@ -12,7 +12,7 @@ With one agent, that rule was sound. Untidy state could only be that agent's own
 
 The check looked at the whole workspace, but its message blamed the current session. With several agents live, those stopped being the same thing. A session was blocked by files that only another, still-running session could resolve.
 
-If ten sessions are live and each is mid-edit in its own repo, any one of them sees nine repos it does not own. The false-block rate is roughly (N-1)/N: 90% at ten sessions, and it grows with every project added. In one afternoon the check blocked four consecutive attempts to finish because of another agent's files.
+If ten sessions are live and each is mid-edit in its own repo, any one of them sees nine repos it does not own. By that arithmetic the false-block rate is roughly (N-1)/N, so 90% at ten sessions. We calculated that and did not measure it. What we saw: in one day the check blocked four consecutive attempts to finish because of another agent's files.
 
 The worse failure was one step further. A session-archiving procedure finalized every "pending" session except the current one. Of five pending sessions that day, three were still live. Obeying the hygiene check would have sealed two in-flight sessions belonging to other agents.
 

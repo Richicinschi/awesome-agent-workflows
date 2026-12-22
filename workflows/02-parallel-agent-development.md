@@ -87,7 +87,7 @@ The human approves the split before dispatch: the task list, each edit list, and
 - A mostly mechanical find-and-replace across 24 files, with a few judgement calls, ran in the foreground for about 30 minutes while the next step waited. The correction became a standing rule: the lead orchestrates and keeps tracks moving. A self-contained brief of about 30 lines (goal, exact files, exact rules, what to preserve, acceptance criteria) would have let it run in parallel.
 - Early on, sessions produced conflicting commits because they shared one working tree and one HEAD. Once every project became its own repository, agents on different projects could no longer entangle, and only the shared workspace repo still needed a rule.
 - Exceeding the concurrent-agent limit raised an immediate, explicit error, never a silent drop. The observed ceiling in one session was 32, not the 20 assumed, and 20 of 21 agent transcripts were 0 bytes while those agents were provably working. Only the files on disk told the truth.
-- A guardrail written for one session became a 90% false alarm at ten, because it checked shared state but blamed the current session: [one guardrail, ten agents](../examples/field-story-one-guardrail-ten-agents.md).
+- A guardrail written for one session stopped sessions over other agents' files once ten were running, because it checked shared state but blamed the current session: [one guardrail, ten agents](../examples/field-story-one-guardrail-ten-agents.md).
 
 ## Related workflows
 
