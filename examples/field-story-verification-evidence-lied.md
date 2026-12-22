@@ -1,6 +1,6 @@
 # Field Story: When the Verification Evidence Itself Was Wrong
 
-> **Field-tested.** Observed in July 2026 while coding agents ran health checks across about two dozen repositories in one workspace. Every defect below reported success or silence, never an obvious failure.
+> **Field-tested.** Observed in July 2026 while coding agents ran health checks across about two dozen repositories in one workspace. All but the last defect below reported success or silence. The last one was red, with the wrong cause.
 
 ## What the agents were asked to do
 

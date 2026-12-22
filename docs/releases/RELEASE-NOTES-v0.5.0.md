@@ -10,3 +10,6 @@ Highlights:
 - A skill that builds on another one names that skill instead of a web page.
 - [Context Compaction and Handoff](../../workflows/36-context-compaction-handoff.md) no longer archives chat transcripts, and [Agent Memory Hygiene Review](../../workflows/32-agent-memory-hygiene-review.md) says that it works only on memory files in your project, never on the assistant's own memory.
 - The lint holds the plugin's README to the skills it ships, and allows no web address in a skill but the links to its own card and to a card's story.
+- The README opens with what broke and which card helps, and the catalog site shows drafts only when you ask for them.
+- [Ways a green test suite proved nothing](../../examples/field-story-tests-that-cannot-fail.md) no longer counts eight cases: two did not hold, and the page says which and why.
+- The links for Claude Code, OpenCode and Cursor (now Grok Build) lead to their present addresses. The unused launch plan is gone.

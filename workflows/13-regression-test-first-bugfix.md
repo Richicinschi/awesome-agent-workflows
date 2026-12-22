@@ -87,8 +87,8 @@ If the symptom cannot be reproduced, stop and ask for access, a captured artifac
 
 ## Field notes
 
-- A Python engine had 1,029 green tests while a unit mismatch disabled three parts of it for three weeks. Production data loaded timestamps in milliseconds; every fixture built its time grid in nanoseconds. It was found only because an old recorded result was asked to reproduce and did not. The fix restored that result exactly. A byte-identity smoke check could not have caught it: its small window never reached the affected code, so its digests were unchanged across the fix.
-- One feature branch held eight assertions that could not fail, each in a different way. Every one was caught by review or mutation testing, none by the suite passing. See [Eight ways a green test suite proved nothing](../examples/field-story-tests-that-cannot-fail.md).
+- A Python engine had 1,029 green tests while a unit mismatch broke three parts of it for three weeks. Production data loaded timestamps in milliseconds; every fixture built its time grid in nanoseconds. It was found only because an old recorded result was asked to reproduce and did not. The fix restored that result exactly. A byte-identity smoke check could not have caught it: its small window never reached the affected code, so its digests were unchanged across the fix.
+- On one feature branch with a green suite, four pieces of the code could be deleted and no test went red. Review found them, the suite did not. See [Ways a green test suite proved nothing](../examples/field-story-tests-that-cannot-fail.md).
 - A report test built its input by hand in the shape the renderer expected. Four green tests hid a crash that only the real run found, after every number had been computed.
 - In one study, the break-it harness itself was wrong: it counted a crash as a catch, never ran a test unbroken first, and leaked one fixture's patch into later checks. The rule since: run each test unbroken first, then report whether each break was caught by an assertion or by a crash.
 

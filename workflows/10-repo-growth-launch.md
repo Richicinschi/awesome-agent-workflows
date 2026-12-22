@@ -87,9 +87,10 @@ Every public action belongs to the maintainer: posts, comments, PRs to curated l
 - This repository was generated in about an hour, after a search of GitHub for topics with high star ceilings. Its launch plan and post copy were written but never posted. Four months later it had 0 stars and 0 views in 14 days. Promotion, not polish, was the bottleneck.
 - Even so, every useful outside contribution arrived through issues labelled "good first issue", and those PRs targeted exactly those issues. Reviewing them took months, and that delay was a real cost.
 - An audit before promotion found that all 40 original workflow cards came from two templates: 30 shared one body word for word, the other 10 another. This card was rewritten from the repo's real launch as part of fixing that.
-- The plan and copy for this repo live in the [Ethical Growth Plan](../docs/launch/GROWTH-PLAN.md) and the [Posting Checklist](../docs/launch/POSTING-CHECKLIST.md), and its rules for links in the [curation policy](../docs/curation-policy.md).
+- The unused plan and post copy were removed in December 2026. They are still in the git history and in [release v0.4.0](https://github.com/Richicinschi/awesome-agent-workflows/tree/v0.4.0/docs/launch). The rules for links are in the [curation policy](../docs/curation-policy.md).
+- Two submissions to curated lists went out in October 2026. One was merged the next day. The other was closed in November: the list wants to see some use by the community first, and this repository had 1 star.
 - One vendor account posted the same resource link to more than ten curated lists, this one included. It was declined under the curation policy (a storefront with no operational content), with a constructive alternative offered.
-- The outcome of this launch is not yet known. Nothing on this card claims a result.
+- No post has gone out yet, so the outcome of a launch is not known. Nothing on this card claims a result.
 
 ## Related workflows
 

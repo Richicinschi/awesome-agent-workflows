@@ -89,7 +89,7 @@ The human reads the verdict and the findings, not the author's summary, and deci
 - On another findings document from the same kind of study, re-deriving every sentence from the stored data found one wrong number and five statements stronger than their tables. The correction pass then wrote a new false sentence. It was caught only because the corrected sentences were checked as well.
 - During an app's analytics rollout in May 2026, a full implementer, spec-reviewer and quality-reviewer loop ran on every task. After several near-identical rounds the owner stopped it as "too repetitive". The early, risky infrastructure tasks had benefited from review; the later mechanical instrumentation had not. The default became: implement mechanical work directly, then one review at the end.
 - The studio's reviewer agent is read-only. It is told to assume a bug until it has proven otherwise, to cite file:line, and to end with APPROVE or CHANGES REQUESTED.
-- Related reading: [Eight ways a green test suite proved nothing](../examples/field-story-tests-that-cannot-fail.md) (every one caught by review or mutation, none by the suite) and an illustrative [worked example of a fresh-context review](../examples/fresh-context-review-catches-unverified-pr.md).
+- Related reading: [Ways a green test suite proved nothing](../examples/field-story-tests-that-cannot-fail.md) (found by review, not by the suite) and an illustrative [worked example of a fresh-context review](../examples/fresh-context-review-catches-unverified-pr.md).
 
 ## Related workflows
 

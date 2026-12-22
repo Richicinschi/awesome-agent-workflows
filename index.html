@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Awesome Agent Workflows</title>
-<meta name="description" content="Search copy-pasteable workflows for shipping real work with AI coding agents safely. Filter by category, status and risk.">
+<meta name="description" content="How one person runs up to ten coding agents at once, what broke, and the checks that catch it now. Search the workflow cards by situation, status and risk.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0B1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121A3A'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%2322C55E' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -47,7 +47,7 @@ a{color:inherit}
 .skip:focus{top:12px}
 mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px}
 
-/* header: the banner's night sky */
+/* header: a night sky */
 .top{position:relative;overflow:hidden;color:#F8FAFC;--focus:#C4B5FD;background:
   radial-gradient(55% 95% at 80% 8%,rgba(124,58,237,.55),transparent 70%),
   radial-gradient(38% 70% at 4% 100%,rgba(6,182,212,.18),transparent 70%),
@@ -78,7 +78,7 @@ h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1;letter-spacing:-.035em;fon
 .tally .t-cd{color:#BAE6FD;font-weight:700}
 .tally .t-dr{color:#CBD5E1;font-weight:700}
 
-/* how to use: the banner's boxes and wires */
+/* how to use: boxes and wires */
 .how{padding-top:30px;padding-bottom:6px}
 .how h2{font-size:1.05rem;margin:0 0 14px;color:var(--ink-2)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
@@ -189,7 +189,7 @@ h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1;letter-spacing:-.035em;fon
   <svg class="wires" viewBox="104 88 1004 316" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="2"><path d="M154 156H342C365 156 384 175 384 198V276C384 299 365 318 342 318H154C131 318 112 299 112 276V198C112 175 131 156 154 156Z"/><path d="M470 96H688C711 96 730 115 730 138V216C730 239 711 258 688 258H470C447 258 428 239 428 216V138C428 115 447 96 470 96Z"/><path d="M820 174H1058C1081 174 1100 193 1100 216V294C1100 317 1081 336 1058 336H820C797 336 778 317 778 294V216C778 193 797 174 820 174Z"/><path d="M384 237H428M730 177L778 238M248 318V396H900V336"/></g></svg>
   <div class="wrap">
     <h1>Awesome Agent Workflows</h1>
-    <p class="pitch">Copy-pasteable workflows for shipping real work with AI coding agents safely.</p>
+    <p class="pitch">How one person runs up to ten coding agents at once, what broke, and the checks that catch it now.</p>
     <ul class="links">
       <li><a class="pill pill-a" href="https://github.com/Richicinschi/awesome-agent-workflows"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>View the repo on GitHub</a></li>
       <li><a class="pill pill-b" href="https://github.com/Richicinschi/awesome-agent-workflows#readme">Read the README</a></li>
@@ -199,7 +199,7 @@ h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1;letter-spacing:-.035em;fon
       <label for="q">Find a workflow</label>
       <div class="field">
         <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="q" type="search" placeholder="Try: flaky tests, release, worktree" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="qhint">
+        <input id="q" type="search" placeholder="Try: review, worktree, handoff" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="qhint">
         <kbd aria-hidden="true">/</kbd>
       </div>
       <p id="qhint" class="sr">Searches titles, situations, goals and tags. Results update as you type. Press slash to jump here.</p>
@@ -229,6 +229,7 @@ h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1;letter-spacing:-.035em;fon
       <div class="rhead"><h2 id="res-h">Workflows</h2><button class="btn" id="clear" type="button" hidden>Clear search and filters</button></div>
       <p class="shown" id="shown" aria-live="polite">Loading workflows.</p>
       <ul class="list" id="list"></ul>
+      <button class="btn" id="drafts" type="button" hidden></button>
       <div class="empty" id="empty" hidden>
         <p><b>No workflows match.</b> Try fewer or different words, or remove a filter.</p>
         <button class="btn" type="button" data-clear>Clear search and filters</button>
@@ -266,7 +267,7 @@ h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1;letter-spacing:-.035em;fon
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const cap = s => ({ci: 'CI', qa: 'QA'}[s] || s.charAt(0).toUpperCase() + s.slice(1));
-  const state = {q: '', status: new Set(), risk: new Set(), cat: new Set()};
+  const state = {q: '', drafts: false, status: new Set(), risk: new Set(), cat: new Set()};
   const key = (it, f) => f === 'status' ? it.status : f === 'risk' ? it.risk : it.category;
   let data = [], terms = [], re = null, timer = 0;
 
@@ -290,6 +291,9 @@ h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1;letter-spacing:-.035em;fon
     text.replace(re, (m, p) => { out += esc(text.slice(i, p)) + '<mark>' + esc(m) + '</mark>'; i = p + m.length; return m; });
     return out + esc(text.slice(i));
   }
+
+  // Drafts stay out until the visitor asks: with the button, or with the Draft filter.
+  const held = it => it.status === 'draft' && !state.drafts && !state.status.has('draft');
 
   function pass(it, skip) {
     for (const f of F) if (f !== skip && state[f].size && !state[f].has(key(it, f))) return false;
@@ -322,27 +326,32 @@ h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1;letter-spacing:-.035em;fon
   function render() {
     terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     re = terms.length ? new RegExp(terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gi') : null;
-    const hits = data.filter(it => pass(it));
+    const match = data.filter(it => pass(it));
+    const hits = match.filter(it => !held(it));
+    const kept = match.length - hits.length;
     list.innerHTML = hits.map(card).join('');
-    $('empty').hidden = hits.length > 0;
+    $('empty').hidden = match.length > 0;
+    $('drafts').hidden = state.status.has('draft') || !(kept || state.drafts);
+    $('drafts').textContent = kept ? 'Show ' + kept + (kept === 1 ? ' draft' : ' drafts') : 'Hide drafts';
     $('shown').textContent = hits.length === data.length
       ? 'Showing all ' + data.length + ' workflows. Field-tested first, then by card number.'
-      : 'Showing ' + hits.length + ' of ' + data.length + ' workflows.';
+      : 'Showing ' + hits.length + ' of ' + data.length + ' workflows.' + (kept ? ' ' + kept + (kept === 1 ? ' draft is' : ' drafts are') + ' not shown.' : '');
     document.querySelectorAll('[data-f]').forEach(b => {
       const f = b.dataset.f, v = b.dataset.v;
       b.setAttribute('aria-pressed', state[f].has(v));
-      b.querySelector('.n').textContent = data.filter(it => key(it, f) === v && pass(it, f)).length;
+      b.querySelector('.n').textContent = data.filter(it => key(it, f) === v && pass(it, f) && (f === 'status' || !held(it))).length;
     });
     const active = state.status.size + state.risk.size + state.cat.size;
     $('fcount').hidden = !active;
     $('fcount').textContent = active;
-    $('clear').hidden = !(active || state.q) || !hits.length;
+    $('clear').hidden = !(active || state.q) || !match.length;
     save();
   }
 
   function save() {
     const p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
+    if (state.drafts) p.set('drafts', '1');
     F.forEach(f => { if (state[f].size) p.set(f, [...state[f]].join(',')); });
     const s = p.toString();
     try { history.replaceState(null, '', s ? '?' + s : location.pathname); } catch (e) {}
@@ -365,6 +374,7 @@ h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1;letter-spacing:-.035em;fon
     const known = {status: ST, risk: risks, cat: cats};
     const p = new URLSearchParams(location.search);
     state.q = q.value = p.get('q') || '';
+    state.drafts = p.get('drafts') === '1';
     F.forEach(f => (p.get(f) || '').split(',').forEach(v => { if (known[f].includes(v)) state[f].add(v); }));
     const n = s => data.filter(it => it.status === s).length;
     $('tally').innerHTML = data.length + ' workflows: <span class="t-ft">' + n('field-tested') + ' field-tested</span> · <span class="t-cd">' +
@@ -388,6 +398,7 @@ h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1;letter-spacing:-.035em;fon
     render();
   });
   document.addEventListener('click', e => { if (e.target.closest('[data-clear]')) { clearAll(); q.focus(); } });
+  $('drafts').addEventListener('click', () => { state.drafts = !state.drafts; render(); });
   $('clear').addEventListener('click', () => { clearAll(); q.focus(); });
   $('ftoggle').addEventListener('click', () => {
     const open = $('filters').classList.toggle('open');

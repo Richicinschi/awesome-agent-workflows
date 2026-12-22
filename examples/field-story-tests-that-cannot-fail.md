@@ -1,4 +1,4 @@
-# Field Story: Eight Ways a Green Test Suite Proved Nothing
+# Field Story: Ways a Green Test Suite Proved Nothing
 
 > **Field-tested.** Observed in July 2026 in a studio where coding agents write most of the code: one feature branch (XP, streaks and progress for a TypeScript learning app), plus one case from a separate Python repository.
 
@@ -8,23 +8,25 @@ Implement a gamification feature with tests, and report when the suite was green
 
 ## What went wrong
 
-The suite was green. Eight separate assertions in that one branch could not have failed, each in a different way:
+The suite was green, and four pieces of the code could be deleted without a single test going red:
 
-1. **A fixture that named ids that do not exist.** The migration test used exercise ids from a day of the curriculum that has no exercises. The code skips unknown ids, so the test never reached the migration it was named after.
-2. **An assertion comparing two identical inputs.** "Pays the same with hints as without", but the input type had no hints field. Both calls were literally the same call.
-3. **A guard its input could never reach.** A `Math.max(1, ...)` floor on a value whose smallest possible non-zero input was 1.83. Delete the guard and the suite stays green.
-4. **A missing clamp nobody would notice.** Deleting `Math.max(0, totalXp)` left all 14 tests green while the progress bar would render -20%. The test checked only one field of the result.
-5. **A type cast in a test helper.** `as UserProgress` let a field rename (`xp` to `totalXp`) typecheck cleanly with every test passing. Without the cast it is a compile error.
-6. **and 7. Two terms you could delete from a total.** Removing `+ reviewXp` or `+ streakXp` from the total each left the suite green. No test ever set those values non-zero and read the total.
-8. **A test re-aimed by editing its numbers.** After a behaviour change, updating the expected values would have left the test asserting a state that was already true before the action ran.
+1. **The review points in a total.** Removing `+ reviewXp` left the suite green. No test ever set that value above zero and then read the total.
+2. **The streak points in the same total.** Removing `+ streakXp` left it green too. No test had that value above zero at all.
+3. **A missing clamp nobody would notice.** Deleting `Math.max(0, totalXp)` left all 14 tests green, while the progress bar would show -20%. The test for negative XP checked only the level, one field of the result.
+4. **A guard its input could never reach.** A `Math.max(1, ...)` floor on a value whose smallest possible non-zero input was 1.83. Without the floor all 26 tests stayed green, and the comment on its test described an input the code could not produce.
 
-The same shape showed up in an unrelated Python repository: **1,029 green tests over a broken engine.** Production data loaded timestamps in milliseconds, while every test fixture built its time grid in nanoseconds. A raw integer comparison was off by a factor of a million, which silently disabled three parts of the engine for three weeks. The tests passed because the fixtures never once used the unit production uses.
+Two more were stopped before they reached the suite:
+
+- **A comparison of two identical inputs.** The plan asked for a test that you get the same points with hints as without. The function had no input for hints, so both calls would have been the same call. A review of the plan caught it, and the test was written one layer up, where hints exist.
+- **A type cast in a test helper.** The plan's helper ended in `as UserProgress`. The agent that wrote the tests tried it: with the cast, a field could be renamed from `xp` to `totalXp`, everything compiled and all 9 tests passed. Without the cast it was a compile error. The cast was left out.
+
+The same shape showed up in an unrelated Python repository: **1,029 green tests over a broken engine.** Production data loaded timestamps in milliseconds, while every test fixture built its time grid in nanoseconds. A raw integer comparison was off by a factor of a million, and three parts of the engine were broken for three weeks: two never fired, and the third stopped with an error that named the wrong cause. The tests passed because the fixtures never once used the unit production uses.
 
 ## What evidence revealed the issue
 
-None of the eight was caught by the suite passing. Each was caught by review or by mutation testing: break one line of production code on purpose, then check that a specific test goes red.
+The suite found none of these. Reviewers did, by deleting one line of production code and looking whether a test went red. After the repair the same deletions were made again: the clamp and both terms of the total each turned a test red. The floor was dead code, so it was removed.
 
-The Python case was caught by asking an old, recorded result to reproduce exactly. It did not, and the gap led to the unit mismatch. That one cheap reproduction check outperformed the thousand-test suite.
+The Python case was caught by asking an old, recorded result to reproduce exactly. It did not, and the gap led to the unit mismatch. The fix brought the recorded result back.
 
 ## Guardrail that would have prevented it
 
@@ -40,6 +42,10 @@ The Python case was caught by asking an old, recorded result to reproduce exactl
 - [Regression-Test-First Bug Fix](../workflows/13-regression-test-first-bugfix.md)
 - [Fresh-Context Code Review](../workflows/04-fresh-context-code-review.md)
 
+## Correction
+
+Until December 2026 this page counted eight cases. We went back to the review records of that branch and two did not hold. One test would have failed at once, so it was never green. The other was a mistake somebody could have made, and nobody did. Two more had been stopped before they reached the suite, and the page now says so.
+
 ## Lesson
 
-A test suite can be green because it cannot fail. Agents produce these tests fluently and in volume, so passing tests are not evidence that the agent built the right thing. Proof that a test can go red is.
+A test suite can be green because it cannot fail. So passing tests alone are not evidence that the agent built the right thing. Proof that a test can go red is.
