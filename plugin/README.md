@@ -38,8 +38,8 @@ Or call a skill by name, for example `/agent-workflows:fresh-context-code-review
 The plugin holds text only: no scripts, no hooks, no MCP server. It has no server of its own and collects no data. What happens is what Claude does when it follows a skill, with the tools and permissions you already allow:
 
 - **Runs:** commands in your project, such as git, your tests, your build and your own long jobs. `mcp-tool-integration-review` may run a security scanner that you have or choose to install, and some scanners offer a paid check: it is yours to choose.
-- **Sends:** your own work to your own git server. `context-compaction-handoff` and `git-worktree-agent-lanes` have Claude push branches. The first can also open a pull request and delete merged branches that the session made. Nothing goes to us.
-- **Fetches:** `research-brief` reads sources on the web. `mcp-tool-integration-review` reads the code, licence and dates of the tool you are checking. The git skills fetch from your own git server. `browser-runtime-qa` opens the page you name in a browser you already have, and sends its test form with invented names.
+- **Sends:** your own work to your own git server. `context-compaction-handoff` and `git-worktree-agent-lanes` have Claude push branches. The first can also open a pull request and delete merged branches that the session made. `browser-runtime-qa` sends the test form of the page you name, with invented names. Nothing goes to us.
+- **Fetches:** `research-brief` reads sources on the web. `mcp-tool-integration-review` reads the code, licence and dates of the tool you are checking. The git skills fetch from your own git server. `browser-runtime-qa` opens the page you name, in a browser tool that you have or choose to install.
 - **Your files:** `agent-memory-hygiene-review` and `context-compaction-handoff` change memory and state files in your project that you name. Both say never to read or change Claude's own memory, chat history or profile of you.
 
 The links in the skills lead to the full cards on GitHub, for you to read.
