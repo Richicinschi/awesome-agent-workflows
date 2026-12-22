@@ -11,7 +11,9 @@
 
 ## Goal
 
-Memory stays small enough to load every session, true as of today, and lossless. Space is freed by moving full text to a tagged archive with a pointer left behind, never by shortening or deleting. Every correction is visible.
+This is about memory files kept in the project, which the human names. Never read or change the assistant's own built-in memory, chat history or user profile.
+
+Those files stay small enough to load every session, true as of today, and lossless. Space is freed by moving full text to a tagged archive with a pointer left behind, never by shortening or deleting. Every correction is visible.
 
 ## Agent brief
 
@@ -27,6 +29,8 @@ Memory layout:
 Why this review now: [over budget / memory proved wrong / conflict / sensitive content / end of session]
 
 Rules:
+- Work only on the files named above. Never read or change the assistant's own built-in memory, chat history
+  or user profile.
 - Never free space by shortening, summarising or deleting. Move the full text to the vault, tag it, leave one pointer line.
 - Before acting on a memory that names a file, flag, branch, service or running process, check it still exists.
 - Corrections stay visible: date them and say what was wrong.
@@ -76,7 +80,7 @@ Report:
 
 ## Human gate
 
-The human approves any deletion or redaction of a memory, any change to user-profile facts or to a standing rule they gave, and every retention decision about sensitive content. Moving an entry to the vault with a pointer needs no approval, because nothing is lost.
+The human approves any deletion or redaction of a memory, any change to facts about the user in those files or to a standing rule they gave, and every retention decision about sensitive content. Moving an entry to the vault with a pointer needs no approval, because nothing is lost.
 
 ## Field notes
 

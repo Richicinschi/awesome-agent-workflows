@@ -176,7 +176,7 @@
     "path": "workflows/10-repo-growth-launch.md",
     "category": "growth",
     "risk_level": "medium",
-    "status": "field-tested",
+    "status": "candidate",
     "trigger": "A public repository needs useful packaging and launch readiness.",
     "goal": "Launch a public repo honestly: content that survives a click-through, one rule-following submission per venue, fast replies to contributors, and every public action by the maintainer.",
     "tools": [
@@ -595,8 +595,8 @@
     "category": "safety",
     "risk_level": "high",
     "status": "field-tested",
-    "trigger": "Memory feels wrong, stale, conflicting, too full, or privacy-sensitive.",
-    "goal": "Keep agent memory small, true as of today and lossless: free space by archiving full text with a pointer left behind, never by deleting, and make corrections visible.",
+    "trigger": "A project's own memory files feel wrong, stale, conflicting, too full, or privacy-sensitive.",
+    "goal": "Keep those files small, true as of today and lossless: free space by archiving full text with a pointer left behind, never by deleting, and make corrections visible.",
     "tools": [
       "memory-enabled agents"
     ],
@@ -672,7 +672,7 @@
     "risk_level": "medium",
     "status": "field-tested",
     "trigger": "A long agent session is about to compact, hand off, or restart.",
-    "goal": "Close a long session so the next one can continue from files alone: work pushed, branches tidy, lessons in memory, current state written as verified reality.",
+    "goal": "Close a long session so the next one can continue from files alone: work pushed, branches tidy, lessons in the project's memory files, current state written as verified reality.",
     "tools": [
       "long-context agents"
     ],

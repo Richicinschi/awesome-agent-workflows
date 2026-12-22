@@ -21,6 +21,8 @@ REQUIRED = [
     "docs/launch/GROWTH-PLAN.md",
     "templates/agent-brief.md",
     "templates/workflow-card.md",
+    "plugin/README.md",
+    "plugin/LICENSE",
 ]
 
 LOCAL_LINK = re.compile(r"\[[^\]]+\]\((?!https?://|mailto:|#)([^)]+)\)")
@@ -114,11 +116,32 @@ def check_skills() -> None:
         fail(f"plugin skills out of date ({', '.join(stale)}): run python3 scripts/build_skills.py")
 
 
+def check_plugin_folder() -> None:
+    """The plugin directory shows plugin/README.md as the listing: its table names every shipped skill and no other."""
+    from build_skills import render_all
+
+    text = (ROOT / "plugin" / "README.md").read_text(encoding="utf-8")
+    shipped = render_all()
+    listed = set(re.findall(r"^\| `([a-z0-9-]+)` \|", text, re.MULTILINE))
+    wrong = sorted(listed ^ set(shipped))
+    if wrong:
+        fail(f"plugin/README.md skill table differs from the shipped skills: {wrong}")
+    # The web addresses a skill may hold, for people to read: its own card in the status line, and a card's
+    # story, as "is told in [Card](...)".
+    story = re.compile(r"(?:\btold in \[[^\]]+\]\(|^Status: .*: )https://github\.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/[\w.-]+", re.MULTILINE)
+    for skill, body in shipped.items():
+        if "http" in story.sub("", body):
+            fail(f"{skill}: a skill holds a web address an agent could take instructions from")
+    if (ROOT / "plugin" / "LICENSE").read_text(encoding="utf-8") != (ROOT / "LICENSE").read_text(encoding="utf-8"):
+        fail("plugin/LICENSE differs from LICENSE")
+
+
 def main() -> None:
     check_required_files()
     check_catalog()
     check_status()
     check_skills()
+    check_plugin_folder()
     check_placeholders()
     check_local_links()
     print("repo hygiene check passed")

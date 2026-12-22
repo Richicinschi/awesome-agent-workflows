@@ -5,7 +5,7 @@ description: "Use when multiple independent tasks can run at once. Run agents in
 
 # Parallel Agent Development
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/02-parallel-agent-development.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/02-parallel-agent-development.md
 
 ## Goal
 
@@ -52,7 +52,7 @@ Report:
 3. **Take shared files out of the tasks.** Ledgers, metadata files, indexes and shared config are written by nobody in the wave. Workers return that data in their reports and the lead merges it once.
 4. **Give every shared resource one owner.** Disjoint files are not enough. Name the resources that collide anyway: the git index of a shared checkout (only the lead commits there; a worker in its own worktree has its own index, commits only to its lane branch and never merges), build output and dependency caches (no parallel builds, no cache clearing), a shared browser automation session (one agent per wave drives it), and running dev servers.
 5. **Freeze the rules before dispatch.** If briefs are generated from a plan, patch the plan first, so the next wave is not briefed against a name that no longer exists. A rule change that comes up mid-wave waits for a sequential pass afterwards.
-6. **Isolate workers that share a repo.** One worktree and branch per implementer (see [Git Worktree Agent Lanes](https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/35-git-worktree-agent-lanes.md)), or one repo per agent. Start the longest-running tracks first, even before the plan document is finished.
+6. **Isolate workers that share a repo.** One worktree and branch per implementer (see the `git-worktree-agent-lanes` skill), or one repo per agent. Start the longest-running tracks first, even before the plan document is finished.
 7. **Dispatch the wave at once, sized to your limits.** Send every independent brief together. If your harness caps concurrent agents, read the cap from its error instead of guessing, and batch above it. Very large fan-outs can trip server-side rate limits, so prefer several waves of moderate size.
 8. **Judge progress from disk only.** A dispatch acknowledgement looks the same for every agent, a quiet transcript does not mean an idle agent, and a final report can be wrong. Compare each worker's changed files against its edit list and rerun its verification yourself.
 9. **Integrate centrally, verify once, record lessons.** Merge lanes one at a time, check `git diff --cached` before each commit, run the full check on the integrated tree, then commit from the lead. For mechanical work one review of the integrated result is enough; keep per-task review for risky or ambiguous tasks. Append every friction a worker reported, and every correction you had to send, to the dispatch-lessons file.

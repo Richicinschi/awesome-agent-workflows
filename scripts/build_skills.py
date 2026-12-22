@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build agent skills (plugin/skills/*/SKILL.md) from the non-draft workflow cards.
+"""Build agent skills (plugin/skills/*/SKILL.md) from the field-tested workflow cards.
 
-The cards are the source of truth. Run this after editing a field-tested or
-candidate card; scripts/lint_repo.py fails when the skills are out of date.
+The cards are the source of truth. Run this after editing a field-tested card;
+scripts/lint_repo.py fails when the skills are out of date.
 """
 
 from __future__ import annotations
@@ -15,10 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "plugin" / "skills"
 BLOB = "https://github.com/Richicinschi/awesome-agent-workflows/blob/main"
-SHIPPED = ("field-tested", "candidate")
+SHIPPED = ("field-tested",)
 # Card sections an agent needs at run time, in card order.
 KEEP = ("Goal", "Agent brief", "Steps", "Verification checklist", "Failure modes", "Human gate")
 LOCAL_LINK = re.compile(r"\]\((?!https?://|mailto:|#)([^)]+)\)")
+# "see [Card](NN-id.md)" or "use [Card](NN-id.md)" sends the agent to another card for instructions.
+CARD_POINTER = re.compile(r"\b(see|use) \[[^\]]+\]\(\d+-([a-z0-9-]+)\.md\)", re.IGNORECASE)
 
 
 def sections(text: str) -> dict[str, str]:
@@ -54,7 +56,19 @@ def absolute_links(text: str, card: str) -> str:
     return LOCAL_LINK.sub(repl, text)
 
 
-def render(item: dict) -> str:
+def skill_pointers(text: str, shipped: set[str]) -> str:
+    """Name the skill in this plugin, so an agent never fetches its instructions from the web."""
+
+    def repl(match: re.Match[str]) -> str:
+        verb, card = match.groups()
+        if card not in shipped:
+            raise SystemExit(f"a shipped card sends the agent to {card}, which is not in the plugin")
+        return f"{verb} the `{card}` skill"
+
+    return CARD_POINTER.sub(repl, text)
+
+
+def render(item: dict, shipped: set[str]) -> str:
     text = (ROOT / item["path"]).read_text(encoding="utf-8").replace("\r\n", "\n")
     found = sections(text)
     trigger = item["trigger"].rstrip(".")
@@ -71,17 +85,19 @@ def render(item: dict) -> str:
         "",
         f"# {item['title']}",
         "",
-        f"Status: {item['status']}. Generated from the workflow card at {BLOB}/{item['path']}; edit the card, not this file.",
+        f"Status: {item['status']}. The full card, with the stories behind it, for people: {BLOB}/{item['path']}",
     ]
     for name in KEEP:
         if name in found:
-            body += ["", f"## {name}", "", absolute_links(found[name], item["path"])]
+            body += ["", f"## {name}", "", absolute_links(skill_pointers(found[name], shipped), item["path"])]
     return "\n".join(body) + "\n"
 
 
 def render_all() -> dict[str, str]:
     data = json.loads((ROOT / "agent-workflows.json").read_text(encoding="utf-8"))
-    return {item["id"]: render(item) for item in data if item.get("status") in SHIPPED}
+    items = [item for item in data if item.get("status") in SHIPPED]
+    shipped = {item["id"] for item in items}
+    return {item["id"]: render(item, shipped) for item in items}
 
 
 def main() -> None:

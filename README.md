@@ -11,7 +11,7 @@ AI agents are powerful, but most examples stop at toy prompts. This repo collect
 
 This is not an agent framework. It is not a prompt dump. It is a library of practical operating procedures for people using Claude Code, Codex CLI, Cursor agents, Aider, OpenCode, Gemini-style agents, local agents, LangGraph/CrewAI systems, or custom tool-using assistants.
 
-**Every card says how far it has been proven.** 14 are **field-tested**, distilled from running up to ten coding-agent sessions at once in a one-person studio. 1 is a reviewed **candidate**. 26 are still **drafts** on a generic template. Turning a draft into a real card is the most useful contribution: see [CONTRIBUTING](CONTRIBUTING.md).
+**Every card says how far it has been proven.** 13 are **field-tested**, distilled from running up to ten coding-agent sessions at once in a one-person studio. 2 are reviewed **candidates**. 26 are still **drafts** on a generic template. Turning a draft into a real card is the most useful contribution: see [CONTRIBUTING](CONTRIBUTING.md).
 
 **Search and filter every card at [richicinschi.github.io/awesome-agent-workflows](https://richicinschi.github.io/awesome-agent-workflows/).**
 
@@ -52,7 +52,7 @@ Start with [`templates/agent-brief.md`](templates/agent-brief.md), then browse t
 
 ## Install as agent skills
 
-The field-tested and candidate cards also ship as skills, so your agent can follow a workflow without you pasting it.
+The field-tested cards also ship as skills, so your agent can follow a workflow without you pasting it.
 
 **Claude Code** (2.1.275 or later):
 
@@ -83,7 +83,6 @@ The library has **41 workflow cards**. Start with the field-tested ones:
 - [MCP and Tool Integration Review](workflows/37-mcp-tool-integration-review.md): scan and review a tool or skill before an agent may load it.
 - [Secrets and Config Audit](workflows/38-secrets-config-audit.md): audit the whole git history before a public push.
 - [Research Brief](workflows/08-research-brief.md): design the search so it can find what would prove you wrong.
-- [Repo Growth Launch](workflows/10-repo-growth-launch.md): launch a public repo honestly, written from this repo's own launch.
 
 The other cards, with their status, are in the [catalog](docs/WORKFLOW-CATALOG.md). For machine-readable metadata, including each card's status and the evidence that proves it worked (for drafts, the target a rewrite must meet), see [`agent-workflows.json`](agent-workflows.json).
 

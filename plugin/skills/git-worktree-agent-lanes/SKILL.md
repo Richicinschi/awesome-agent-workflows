@@ -5,7 +5,7 @@ description: "Use when multiple agents or humans need to work in the same repo c
 
 # Git Worktree Agent Lanes
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/35-git-worktree-agent-lanes.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/35-git-worktree-agent-lanes.md
 
 ## Goal
 
@@ -44,7 +44,7 @@ exit code, pushed yes or no.
 
 1. **Assume someone else is live.** Before any git write in a shared checkout, ask whether another agent could be working there. If yes or unsure, treat it as read-only. Signals: modified files you did not touch, very recent commits, and entries in `git worktree list`.
 2. **Cut from the fetched remote, not the local tree.** A shared checkout drifts behind its remote and fills up with other sessions' edits. Run `git fetch`, compare, then `git worktree add --no-track -b [lane branch] [lane path] origin/main`. Without `--no-track` the lane branch tracks `origin/main`, so a bare `git push` or `git pull` from the lane would hit main.
-3. **One lane, one branch, one owner.** Name branches by lane and never take over a branch another worktree has checked out. Put the lane where your toolchain expects it; in the studio a mobile build failed when the worktree sat on a different drive from the package cache.
+3. **One lane, one branch, one owner.** Name branches by lane and never take over a branch another worktree has checked out. Put the lane where your toolchain expects it; one mobile build failed when the worktree sat on a different drive from the package cache.
 4. **Bring ignored inputs on purpose.** A new worktree has no untracked or ignored files. Copy the env file and local config in; link large ignored data instead of duplicating it. If a file kept live in the shared checkout is the current truth for every session, copy that live version into the lane at commit time instead of committing the lane's stale copy.
 5. **Address the lane by absolute path.** Prefix every command with `git -C [lane path]` or `cd [lane path] &&`, on every line, and check the branch before committing.
 6. **Stage only your files.** No `git add -A` or `git add .`. Read `git diff --cached --name-only` before each commit.
@@ -69,7 +69,7 @@ exit code, pushed yes or no.
 - **A stale or dirty base.** Branching from the local checkout carries other sessions' edits, or misses commits that are already on the remote.
 - **Verified in the lane, not live.** A fix passed in a worktree while the real checkout kept running the old version, twice in one day.
 - **Working directory reset.** Bare git and npm commands ran in the wrong folder: a feature branch was created in the parent repo twice by accident, a push was attempted against the parent repo's remote and failed, and an npm command ran in a folder with no package file.
-- **`git add -A` in a shared checkout.** It sweeps in other sessions' in-flight edits. One status check in the studio showed five files modified by other live sessions, mixed with the current session's own.
+- **`git add -A` in a shared checkout.** It sweeps in other sessions' in-flight edits. One status check showed five files modified by other live sessions, mixed with the current session's own.
 - **Cleaning up someone else's lane.** Stashing, resetting or removing a worktree that another live session still uses destroys its work.
 - **Missing ignored inputs.** Tests fail or skip in the lane because the env file or local data was never copied in, and the result gets read as a real failure or a clean pass.
 

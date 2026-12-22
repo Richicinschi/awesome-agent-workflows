@@ -51,7 +51,7 @@ This catalog helps you choose the right workflow before handing real work to an 
 - [`38` Secrets and Config Audit](../workflows/38-secrets-config-audit.md) — Before public release, CI setup, deployment, or repository handoff. · **field-tested**
 
 ### Safety
-- [`32` Agent Memory Hygiene Review](../workflows/32-agent-memory-hygiene-review.md) — Memory feels wrong, stale, conflicting, too full, or privacy-sensitive. · **field-tested**
+- [`32` Agent Memory Hygiene Review](../workflows/32-agent-memory-hygiene-review.md) — A project's own memory files feel wrong, stale, conflicting, too full, or privacy-sensitive. · **field-tested**
 - [`37` MCP and Tool Integration Review](../workflows/37-mcp-tool-integration-review.md) — Adding or changing an MCP server, tool, plugin, or external integration. · **field-tested**
 
 ### Release
@@ -89,7 +89,7 @@ This catalog helps you choose the right workflow before handing real work to an 
 - [`21` Dependency Upgrade Shepherd](../workflows/21-dependency-upgrade-shepherd.md) — Bumping libraries, frameworks, runtimes, lockfiles, or build tools. · *draft*
 
 ### Growth
-- [`10` Repo Growth Launch](../workflows/10-repo-growth-launch.md) — A public repository needs useful packaging and launch readiness. · **field-tested**
+- [`10` Repo Growth Launch](../workflows/10-repo-growth-launch.md) — A public repository needs useful packaging and launch readiness. · *candidate*
 
 ### QA
 - [`06` Browser Runtime QA](../workflows/06-browser-qa.md) — A browser app, page, or automation flow needs validation. · *draft*

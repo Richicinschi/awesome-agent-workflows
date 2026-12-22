@@ -5,7 +5,7 @@ description: "Use when a build, migration, scrape, benchmark, agent run, or batc
 
 # Long-Running Task Checkpoint
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/40-long-running-task-checkpoint.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/40-long-running-task-checkpoint.md
 
 ## Goal
 
