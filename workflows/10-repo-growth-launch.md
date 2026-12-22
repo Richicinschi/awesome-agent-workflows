@@ -1,6 +1,6 @@
 # Repo Growth Launch
 
-> **Status: field-tested.** Drawn from this repository's own history: built fast, left unpromoted for four months, then audited and prepared for launch in October 2026 (the launch outcome is not yet known).
+> **Status: candidate.** Not yet proven by a launch. Drawn from this repository's own history: built fast, left unpromoted for four months, then audited and prepared for launch in October 2026 (the launch outcome is not yet known).
 
 ## Trigger
 

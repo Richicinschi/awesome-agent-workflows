@@ -31,7 +31,6 @@ Or call a skill by name, for example `/agent-workflows:fresh-context-code-review
 | `mcp-tool-integration-review` | Check a tool, plugin or MCP server before an agent may use it |
 | `secrets-config-audit` | Look for secrets and private data in a repository and its history before it goes public |
 | `research-brief` | Findings with sources that were read, and the gaps named |
-| `repo-growth-launch` | Launch a public repository honestly, with no fake engagement |
 
 ## What it runs, sends and fetches
 
@@ -39,7 +38,7 @@ The plugin holds text only: no scripts, no hooks, no MCP server. It has no serve
 
 - **Runs:** commands in your project, such as git, your tests, your build and your own long jobs. `mcp-tool-integration-review` may run a security scanner that you have or choose to install, and some scanners offer a paid check: it is yours to choose.
 - **Sends:** your own work to your own git server. `context-compaction-handoff` and `git-worktree-agent-lanes` have Claude push branches. The first can also open a pull request and delete merged branches that the session made. Nothing goes to us.
-- **Fetches:** `research-brief` reads sources on the web. `repo-growth-launch` reads the posting rules and visitor numbers of the places you name. `mcp-tool-integration-review` reads the code, licence and dates of the tool you are checking. The git skills fetch from your own git server.
+- **Fetches:** `research-brief` reads sources on the web. `mcp-tool-integration-review` reads the code, licence and dates of the tool you are checking. The git skills fetch from your own git server.
 - **Your files:** `agent-memory-hygiene-review` and `context-compaction-handoff` change memory and state files in your project that you name. Both say never to read or change Claude's own memory, chat history or profile of you.
 
 The links in the skills lead to the full cards on GitHub, for you to read.

@@ -176,7 +176,7 @@
     "path": "workflows/10-repo-growth-launch.md",
     "category": "growth",
     "risk_level": "medium",
-    "status": "field-tested",
+    "status": "candidate",
     "trigger": "A public repository needs useful packaging and launch readiness.",
     "goal": "Launch a public repo honestly: content that survives a click-through, one rule-following submission per venue, fast replies to contributors, and every public action by the maintainer.",
     "tools": [

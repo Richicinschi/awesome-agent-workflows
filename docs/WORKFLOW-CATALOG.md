@@ -89,7 +89,7 @@ This catalog helps you choose the right workflow before handing real work to an 
 - [`21` Dependency Upgrade Shepherd](../workflows/21-dependency-upgrade-shepherd.md) — Bumping libraries, frameworks, runtimes, lockfiles, or build tools. · *draft*
 
 ### Growth
-- [`10` Repo Growth Launch](../workflows/10-repo-growth-launch.md) — A public repository needs useful packaging and launch readiness. · **field-tested**
+- [`10` Repo Growth Launch](../workflows/10-repo-growth-launch.md) — A public repository needs useful packaging and launch readiness. · *candidate*
 
 ### QA
 - [`06` Browser Runtime QA](../workflows/06-browser-qa.md) — A browser app, page, or automation flow needs validation. · *draft*
