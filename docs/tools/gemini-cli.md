@@ -9,13 +9,19 @@ Gemini CLI is a terminal-based coding agent. Start it from the repository you wa
 3. Paste the task brief into the interactive prompt. For a longer brief, save it in a repository file and reference that file with Gemini CLI's `@path/to/file` syntax.
 4. State the allowed files, non-goals, verification commands, and conditions that require a human decision.
 
+## Best starting workflows
+
+- Use [Agent Task Contract and Scope Box](../../workflows/12-agent-task-contract.md) to define the goal, allowed files, non-goals, and stop conditions before a run.
+- Use [Regression-Test-First Bug Fix](../../workflows/13-regression-test-first-bugfix.md) for bug fixes that need a failing test before the implementation.
+- Use [MCP and Tool Integration Review](../../workflows/37-mcp-tool-integration-review.md) before enabling unfamiliar tools, skills, or MCP servers.
+
 ## Permissions and file access
 
 Gemini CLI can use tools to read and modify workspace files and run shell commands. Treat commands and file edits as real changes to your local checkout: inspect the proposed action and its output rather than assuming the agent is operating in a harmless preview.
 
 - The default approval mode asks before tool actions that modify files or execute shell commands. Keep this mode for ordinary repository work.
 - `--approval-mode=plan` starts in read-only plan mode. Use it to inspect a task before allowing edits.
-- Avoid `--approval-mode=yolo` and `--yolo` for normal contribution work; these modes automatically accept actions.
+- Avoid `--approval-mode=yolo` for normal contribution work; this mode automatically accepts actions.
 - Sandboxing is optional and is disabled by default. Where Docker or another supported sandbox runtime is available, consider starting with `gemini --sandbox` to isolate tool execution.
 - If folder trust is enabled in settings, review the trust prompt before allowing a repository to load project-specific settings, hooks, skills, or MCP server configuration. Do not trust an unfamiliar checkout automatically.
 
