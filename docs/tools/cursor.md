@@ -4,6 +4,8 @@ Cursor is now called Grok Build, and its old documentation address leads to the 
 
 Paste the workflow into the chat or agent instruction, then pin relevant files before execution.
 
+To load the workflows as skills instead of pasting them, see [Install as agent skills](../../README.md#install-as-agent-skills).
+
 ## Best starting workflows
 
 - Use for codebase-aware edits and review passes.

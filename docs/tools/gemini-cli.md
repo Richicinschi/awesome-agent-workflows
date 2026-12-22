@@ -4,6 +4,8 @@ Gemini CLI is a terminal-based coding agent. Start it from the repository you wa
 
 Since June 18, 2026, Gemini CLI no longer serves individual users on the free tier, Google AI Pro or Google AI Ultra: Google moved them to Antigravity CLI. Organizations with Gemini Code Assist Standard or Enterprise, or with Code Assist for GitHub on Google Cloud, can still use it, and so can older paid API or Vertex keys. See the [notice at the top of its README](https://github.com/google-gemini/gemini-cli#readme).
 
+To load the workflows as skills instead of pasting them, see [Install as agent skills](../../README.md#install-as-agent-skills).
+
 ## Where to put the brief
 
 1. Install the CLI using the [official installation instructions](https://github.com/google-gemini/gemini-cli).

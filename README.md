@@ -14,6 +14,12 @@ Put the cards into Claude Code:
 /plugin install agent-workflows --marketplace Richicinschi/awesome-agent-workflows
 ```
 
+Or into Codex CLI, GitHub Copilot CLI, Grok Build, OpenCode, Gemini CLI and Antigravity, with one line for all of them, in your terminal. It needs GitHub CLI 2.96.0 or later ([what it does, and how to undo it](#install-as-agent-skills)):
+
+```bash
+gh skill install Richicinschi/awesome-agent-workflows --all --agent universal --scope user
+```
+
 | Your situation | Card |
 | --- | --- |
 | The agent says it is done, and you do not trust it | [Fresh-Context Code Review](workflows/04-fresh-context-code-review.md) |
@@ -54,9 +60,54 @@ Start with [`templates/agent-brief.md`](templates/agent-brief.md), then browse t
 
 The field-tested cards also ship as skills, so your agent can follow a workflow without you pasting it.
 
-**Claude Code:** the line at the top of this page needs version 2.1.275 or later. On older versions, run `/plugin marketplace add Richicinschi/awesome-agent-workflows`, then `/plugin install agent-workflows@awesome-agent-workflows`. Start a workflow with, for example, `/agent-workflows:fresh-context-code-review`.
+The skills come straight from this repository. They are text only, with no scripts and no hooks: your agent reads one when your task matches it, and follows it with the permissions you gave it. Read them before you install them: they are in [`plugin/skills/`](plugin/skills/).
 
-**Codex CLI and other agents that read `SKILL.md`:** copy the folders in [`plugin/skills/`](plugin/skills/) into `~/.agents/skills/`, or into `.agents/skills/` inside your repo.
+### Claude Code
+
+Inside a session (version 2.1.275 or later):
+
+```text
+/plugin install agent-workflows --marketplace Richicinschi/awesome-agent-workflows
+```
+
+- **Older versions:** run `/plugin marketplace add Richicinschi/awesome-agent-workflows`, then `/plugin install agent-workflows@awesome-agent-workflows`.
+- **Where it goes:** `~/.claude/plugins/`, and two entries in `~/.claude/settings.json`.
+- **Use it:** ask in your own words, or name a workflow, for example `/agent-workflows:fresh-context-code-review`.
+- **Take it out:** `/plugin uninstall agent-workflows@awesome-agent-workflows`, then `/plugin marketplace remove awesome-agent-workflows`. Claude Code keeps an unused copy in its cache for a while.
+
+### Codex CLI, Copilot CLI, Grok Build, OpenCode, Gemini CLI, Antigravity
+
+These tools all read skills from `~/.agents/skills/`, so one install serves them all. It uses the [GitHub CLI](https://cli.github.com/), version 2.96.0 or later (`gh --version` shows yours). Its `gh skill` command is still a preview:
+
+```bash
+gh skill install Richicinschi/awesome-agent-workflows --all --agent universal --scope user
+```
+
+- **Which version you get:** the latest [release](https://github.com/Richicinschi/awesome-agent-workflows/releases). `gh skill update --all` brings newer ones, for every skill you installed this way.
+- **Where it goes:** one folder per workflow in `~/.agents/skills/`, and a list of them in `~/.agents/.skill-lock.json`.
+- **For one project only:** leave out `--scope user` and run it inside the repository. The folders then go into its `.agents/skills/`.
+- **If GitHub says "rate limit exceeded":** sign in with `gh auth login` and run it again. Without an account GitHub allows only a few requests an hour.
+- **What it reports:** the GitHub CLI tells GitHub, not us, which skills you installed, with a random ID for your computer. `gh config set telemetry disabled` turns that off.
+- **Use it:** ask in your own words, or name the workflow: "use the fresh-context-code-review skill on this branch".
+- **Take it out:** on macOS and Linux, the line below deletes the folders that came from this repository and no others. For a project install, run it inside the repository with `--scope project`. The list in `~/.agents/.skill-lock.json` keeps the names, which does no harm.
+
+```bash
+gh skill list --agent universal --scope user --json path,sourceURL --jq '.[] | select(.sourceURL == "https://github.com/Richicinschi/awesome-agent-workflows") | .path' | while IFS= read -r folder; do rm -r "$folder"; done
+```
+
+On Windows, delete the folders by hand: `gh skill list --scope user` shows which ones came from here.
+
+### Without the GitHub CLI
+
+This copies the newest text from the main branch. Nothing updates it later, and you take it out by deleting the folders. **It replaces a skill of yours that has the same name, without asking,** so look into `~/.agents/skills/` first.
+
+```bash
+git clone --depth 1 https://github.com/Richicinschi/awesome-agent-workflows
+mkdir -p ~/.agents/skills
+cp -R awesome-agent-workflows/plugin/skills/* ~/.agents/skills/
+```
+
+**What we tried, on 22 December 2026, on Linux:** installing and removing with Claude Code 2.1.355 (as `claude plugin ...` in the terminal, not typed in a session) and with GitHub CLI 2.107.0, each in an empty home folder, and the copy. That the other six tools read `~/.agents/skills/` is what their own documentation says; we have not run them. If one does not find the skills, please [open an issue](https://github.com/Richicinschi/awesome-agent-workflows/issues).
 
 The skills are generated from the cards by `scripts/build_skills.py`, so the cards stay the single source.
 
