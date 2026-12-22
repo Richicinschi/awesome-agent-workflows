@@ -1,7 +1,5 @@
 # v0.5.0 — The plugin stands on its own
 
-The skills plugin gets ready for Anthropic's plugin directory.
-
 Highlights:
 
 - [Repo Growth Launch](../../workflows/10-repo-growth-launch.md) is a candidate from now on: no launch has proven it yet.
