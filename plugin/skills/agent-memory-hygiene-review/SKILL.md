@@ -1,15 +1,17 @@
 ---
 name: agent-memory-hygiene-review
-description: "Use when memory feels wrong, stale, conflicting, too full, or privacy-sensitive. Keep agent memory small, true as of today and lossless: free space by archiving full text with a pointer left behind, never by deleting, and make corrections visible."
+description: "Use when a project's own memory files feel wrong, stale, conflicting, too full, or privacy-sensitive. Keep those files small, true as of today and lossless: free space by archiving full text with a pointer left behind, never by deleting, and make corrections visible."
 ---
 
 # Agent Memory Hygiene Review
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/32-agent-memory-hygiene-review.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/32-agent-memory-hygiene-review.md
 
 ## Goal
 
-Memory stays small enough to load every session, true as of today, and lossless. Space is freed by moving full text to a tagged archive with a pointer left behind, never by shortening or deleting. Every correction is visible.
+This is about memory files kept in the project, which the human names. Never read or change the assistant's own built-in memory, chat history or user profile.
+
+Those files stay small enough to load every session, true as of today, and lossless. Space is freed by moving full text to a tagged archive with a pointer left behind, never by shortening or deleting. Every correction is visible.
 
 ## Agent brief
 
@@ -25,6 +27,8 @@ Memory layout:
 Why this review now: [over budget / memory proved wrong / conflict / sensitive content / end of session]
 
 Rules:
+- Work only on the files named above. Never read or change the assistant's own built-in memory, chat history
+  or user profile.
 - Never free space by shortening, summarising or deleting. Move the full text to the vault, tag it, leave one pointer line.
 - Before acting on a memory that names a file, flag, branch, service or running process, check it still exists.
 - Corrections stay visible: date them and say what was wrong.

@@ -5,7 +5,7 @@ description: "Use when the request is vague or multi-step. Drill a vague request
 
 # Spec → Plan → Implementation
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/01-spec-to-plan.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/01-spec-to-plan.md
 
 ## Goal
 

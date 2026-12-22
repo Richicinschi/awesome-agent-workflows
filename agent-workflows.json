@@ -595,8 +595,8 @@
     "category": "safety",
     "risk_level": "high",
     "status": "field-tested",
-    "trigger": "Memory feels wrong, stale, conflicting, too full, or privacy-sensitive.",
-    "goal": "Keep agent memory small, true as of today and lossless: free space by archiving full text with a pointer left behind, never by deleting, and make corrections visible.",
+    "trigger": "A project's own memory files feel wrong, stale, conflicting, too full, or privacy-sensitive.",
+    "goal": "Keep those files small, true as of today and lossless: free space by archiving full text with a pointer left behind, never by deleting, and make corrections visible.",
     "tools": [
       "memory-enabled agents"
     ],
@@ -672,7 +672,7 @@
     "risk_level": "medium",
     "status": "field-tested",
     "trigger": "A long agent session is about to compact, hand off, or restart.",
-    "goal": "Close a long session so the next one can continue from files alone: work pushed, branches tidy, lessons in memory, current state written as verified reality.",
+    "goal": "Close a long session so the next one can continue from files alone: work pushed, branches tidy, lessons in the project's memory files, current state written as verified reality.",
     "tools": [
       "long-context agents"
     ],

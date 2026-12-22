@@ -20,7 +20,8 @@ SHIPPED = ("field-tested",)
 KEEP = ("Goal", "Agent brief", "Steps", "Verification checklist", "Failure modes", "Human gate")
 LOCAL_LINK = re.compile(r"\]\((?!https?://|mailto:|#)([^)]+)\)")
 # "see [Card](NN-id.md)" or "use [Card](NN-id.md)" sends the agent to another card for instructions.
-CARD_POINTER = re.compile(r"\b(see|use) \[([^\]]+)\]\(\d+-([a-z0-9-]+)\.md\)", re.IGNORECASE)
+CARD_POINTER = re.compile(r"\b(see|use) \[[^\]]+\]\(\d+-([a-z0-9-]+)\.md\)", re.IGNORECASE)
+SENTENCE = re.compile(r" [A-Z][^.\n]*\b(?:see|use) \[[^\]]+\]\(\d+-([a-z0-9-]+)\.md\)\.")
 
 
 def sections(text: str) -> dict[str, str]:
@@ -57,13 +58,17 @@ def absolute_links(text: str, card: str) -> str:
 
 
 def skill_pointers(text: str, shipped: set[str]) -> str:
-    """Name the skill in this plugin, so an agent never fetches its instructions from the web."""
+    """Name the skill in this plugin, so an agent never fetches its instructions from the web.
+
+    A sentence that ends in a pointer to a card outside the plugin is left out.
+    """
+    text = SENTENCE.sub(lambda m: m.group(0) if m.group(1) in shipped else "", text)
 
     def repl(match: re.Match[str]) -> str:
-        verb, title, card = match.groups()
-        if card in shipped:
-            return f"{verb} the `{card}` skill"
-        return f"{verb} the {title} card, which is not part of this plugin"
+        verb, card = match.groups()
+        if card not in shipped:
+            raise SystemExit(f"a shipped card sends the agent to {card}, which is not in the plugin")
+        return f"{verb} the `{card}` skill"
 
     return CARD_POINTER.sub(repl, text)
 
@@ -85,7 +90,7 @@ def render(item: dict, shipped: set[str]) -> str:
         "",
         f"# {item['title']}",
         "",
-        f"Status: {item['status']}. Generated from the workflow card at {BLOB}/{item['path']}; edit the card, not this file.",
+        f"Status: {item['status']}. The full card, with the stories behind it, for people: {BLOB}/{item['path']}",
     ]
     for name in KEEP:
         if name in found:

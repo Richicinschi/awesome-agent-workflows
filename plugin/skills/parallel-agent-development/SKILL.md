@@ -5,7 +5,7 @@ description: "Use when multiple independent tasks can run at once. Run agents in
 
 # Parallel Agent Development
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/02-parallel-agent-development.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/02-parallel-agent-development.md
 
 ## Goal
 

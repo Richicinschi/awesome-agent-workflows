@@ -1,6 +1,6 @@
 # Agent Workflows
 
-Fourteen working procedures for people who let coding agents do real work. Each one is a skill: Claude picks it up when your request fits, or you call it by name. It then follows fixed steps, checks the result against a list, and stops where a person has to decide.
+Working procedures for people who let coding agents do real work. Each one is a skill: Claude picks it up when your request fits, or you call it by name. It then follows fixed steps, checks the result against a list, and stops where a person has to decide.
 
 They come from a one-person studio that runs up to ten coding-agent sessions at once. Every skill here is marked field-tested: it was written from real use, including what went wrong.
 
@@ -35,10 +35,14 @@ Or call a skill by name, for example `/agent-workflows:fresh-context-code-review
 
 ## What it runs, sends and fetches
 
-- **Runs:** nothing by itself. The plugin holds text only: no scripts, no hooks, no MCP server. A skill may lead Claude to run commands in your project, such as git or your own tests. Those go through your normal permission settings.
-- **Sends:** nothing. The plugin has no server and collects no data.
-- **Fetches:** nothing by itself. `research-brief` asks Claude to read sources on the web, with the tools you already allow. Links in the skills lead to the full cards on GitHub, for you to read.
-- **Your files:** `agent-memory-hygiene-review` and `context-compaction-handoff` work on memory and state files that you name in your own project. They do not touch Claude's own memory of you or your chat history.
+The plugin holds text only: no scripts, no hooks, no MCP server. It has no server of its own and collects no data. What happens is what Claude does when it follows a skill, with the tools and permissions you already allow:
+
+- **Runs:** commands in your project, such as git, your tests, your build and your own long jobs. `mcp-tool-integration-review` may run a security scanner that you have or choose to install, and some scanners offer a paid check: it is yours to choose.
+- **Sends:** your own work to your own git server. `context-compaction-handoff` and `git-worktree-agent-lanes` have Claude push branches. The first can also open a pull request and delete merged branches that the session made. Nothing goes to us.
+- **Fetches:** `research-brief` reads sources on the web. `repo-growth-launch` reads the posting rules and visitor numbers of the places you name. `mcp-tool-integration-review` reads the code, licence and dates of the tool you are checking. The git skills fetch from your own git server.
+- **Your files:** `agent-memory-hygiene-review` and `context-compaction-handoff` change memory and state files in your project that you name. Both say never to read or change Claude's own memory, chat history or profile of you.
+
+The links in the skills lead to the full cards on GitHub, for you to read.
 
 ## If something goes wrong
 

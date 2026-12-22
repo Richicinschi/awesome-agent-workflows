@@ -5,11 +5,11 @@ description: "Use when a public repository needs useful packaging and launch rea
 
 # Repo Growth Launch
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/10-repo-growth-launch.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/10-repo-growth-launch.md
 
 ## Goal
 
-Content that holds up when a visitor clicks through, one tailored submission per venue that follows that venue's rules, a contribution path that gets fast replies, and every public action taken by the human maintainer. No fake engagement of any kind. The plan and copy for this repo live in the [Ethical Growth Plan](https://github.com/Richicinschi/awesome-agent-workflows/blob/main/docs/launch/GROWTH-PLAN.md) and the [Posting Checklist](https://github.com/Richicinschi/awesome-agent-workflows/blob/main/docs/launch/POSTING-CHECKLIST.md).
+Content that holds up when a visitor clicks through, one tailored submission per venue that follows that venue's rules, a contribution path that gets fast replies, and every public action taken by the human maintainer. No fake engagement of any kind.
 
 ## Agent brief
 
@@ -52,7 +52,7 @@ Output:
 4. **Read every venue's rules and write them down.** Rules differ a lot. Some lists take a PR with a one-line entry and a disclosure such as "I maintain it". Some take recommendations only from a human through their web issue form, never from a CLI or an agent, and restrict accounts that ignore this. Some require a minimum repo age or star count. Show HN on Hacker News is for things people can try and excludes reading material and lists, so a docs repo goes in as a normal link to its strongest page. Some subreddits require minimum account karma and a specific flair.
 5. **Write one tailored submission per venue.** Use the venue's format and disclosure. Include the repo link once and ask a specific question. Never mass-post the same text.
 6. **Make the contribution path real and answer fast.** Label small, concrete issues "good first issue"; that is where outside contributors start. Reply within days, not months. Slow review is a cost paid by the people who showed up.
-7. **Hold inbound links to your own curation policy.** A link to a storefront with no operational content gets declined, politely, with a constructive alternative such as contributing a worked example. Cite the [curation policy](https://github.com/Richicinschi/awesome-agent-workflows/blob/main/docs/curation-policy.md) and do not name or shame anyone.
+7. **Hold inbound links to your own curation policy.** A link to a storefront with no operational content gets declined, politely, with a constructive alternative such as contributing a worked example. Cite that policy and do not name or shame anyone.
 8. **Thank contributors by handle in the release notes.** A mention by handle notifies each contributor.
 9. **Hand every public action to the human, one venue at a time.** The agent prepares drafts and checklists. The maintainer posts, submits forms, opens list PRs and replies. Posting in one place at a time keeps replies answerable.
 10. **Log what happens and watch the stop conditions.** For each post, record venue, link, whether it stayed up, replies and issues opened. Slow down if posts are removed, replies show the pitch is unclear, or replies cannot be handled promptly.

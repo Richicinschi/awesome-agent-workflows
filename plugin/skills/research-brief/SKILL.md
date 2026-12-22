@@ -5,7 +5,7 @@ description: "Use when a decision depends on current facts or external sources. 
 
 # Research Brief
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/08-research-brief.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/08-research-brief.md
 
 ## Goal
 

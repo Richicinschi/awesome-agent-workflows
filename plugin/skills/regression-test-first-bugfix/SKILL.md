@@ -5,7 +5,7 @@ description: "Use when a bug has a concrete symptom or user report. Capture the 
 
 # Regression-Test-First Bug Fix
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/13-regression-test-first-bugfix.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/13-regression-test-first-bugfix.md
 
 ## Goal
 

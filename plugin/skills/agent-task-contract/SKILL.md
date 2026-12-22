@@ -5,7 +5,7 @@ description: "Use before delegating a task to an AI agent. Give the agent a brie
 
 # Agent Task Contract and Scope Box
 
-Status: field-tested. Generated from the workflow card at https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/12-agent-task-contract.md; edit the card, not this file.
+Status: field-tested. The full card, with the stories behind it, for people: https://github.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/12-agent-task-contract.md
 
 ## Goal
 
