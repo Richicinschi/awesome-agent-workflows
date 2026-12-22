@@ -96,13 +96,13 @@
   },
   {
     "id": "browser-runtime-qa",
-    "title": "Browser Runtime QA",
+    "title": "Blind Press: Browser QA by Someone Who Did Not Build It",
     "path": "workflows/06-browser-qa.md",
     "category": "qa",
     "risk_level": "medium",
-    "status": "draft",
-    "trigger": "A browser app, page, or automation flow needs validation.",
-    "goal": "Verify real runtime behavior, console, network, and accessibility where relevant.",
+    "status": "field-tested",
+    "trigger": "A web page or app is finished and a person is about to see it for the first time.",
+    "goal": "An agent that did not build it presses everything by hand as a visitor would, the builder mends what stops people, and the same presses are made again.",
     "tools": [
       "browser-capable agents"
     ],
@@ -111,7 +111,7 @@
       "qa",
       "runtime"
     ],
-    "verification": "Each tested flow has a screenshot of its final state, a console log with no unexplained errors and a network capture with no unexplained failed requests, and every bug found comes with numbered reproduction steps that a second run followed to the same result, with no payment, permission or secret prompt clicked without approval."
+    "verification": "Someone who did not build the page made every press with real mouse, keyboard or touch events, each fault has its size, steps, count of tries and a screenshot, each mended fault was pressed again on a named new build, and the report lists what was not pressed."
   },
   {
     "id": "release-runbook",
