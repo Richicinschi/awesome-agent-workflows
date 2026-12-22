@@ -96,6 +96,7 @@ Use the same workflows with different agents:
 - [Cursor agents](docs/tools/cursor.md)
 - [Aider](docs/tools/aider.md)
 - [OpenCode](docs/tools/opencode.md)
+- [Gemini CLI](docs/tools/gemini-cli.md)
 - [Local/self-hosted agents](docs/tools/local-agents.md)
 - [Agent tool comparison matrix](docs/tools/comparison-matrix.md)
 
@@ -148,4 +149,4 @@ MIT — see [`LICENSE`](LICENSE).
 
 ## Disclaimer
 
-This repository is community-maintained and not affiliated with Anthropic, OpenAI, Cursor, Aider, SST/OpenCode, LangChain, CrewAI, or any other vendor mentioned here.
+This repository is community-maintained and not affiliated with Anthropic, Google, OpenAI, Cursor, Aider, SST/OpenCode, LangChain, CrewAI, or any other vendor mentioned here.
