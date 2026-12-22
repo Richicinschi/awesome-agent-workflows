@@ -1,7 +1,7 @@
 {
   "name": "agent-workflows",
   "displayName": "Agent Workflows",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Field-tested workflows for coding agents, as skills: scope a task, plan it, run agents in parallel, review with fresh eyes, prove a fix, and hand off a long session.",
   "author": {
     "name": "Richicinschi",

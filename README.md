@@ -1,6 +1,6 @@
 # Awesome Agent Workflows
 
-**How one person runs up to ten coding agents at once, what broke, and the checks that catch it now.** 13 workflow cards from real work, for Claude Code, Codex CLI and other coding agents.
+**How one person runs up to ten coding agents at once, what broke, and the checks that catch it now.** 14 workflow cards from real work, for Claude Code, Codex CLI and other coding agents.
 
 What broke:
 
@@ -25,6 +25,7 @@ gh skill install Richicinschi/awesome-agent-workflows --all --agent universal --
 | The agent says it is done, and you do not trust it | [Fresh-Context Code Review](workflows/04-fresh-context-code-review.md) |
 | The request is vague | [Spec to Plan](workflows/01-spec-to-plan.md) |
 | The agent added tests, and you do not trust them | [Agent-Generated Test Review](workflows/41-agent-generated-test-review.md) (not used on real work yet) |
+| The agent built a web page, and its tests pass | [Blind Press](workflows/06-browser-qa.md) |
 | The agent fixed a bug | [Regression-Test-First Bug Fix](workflows/13-regression-test-first-bugfix.md) |
 | The check is red, or green for the wrong reason | [CI Red-to-Green Reproducer](workflows/19-ci-red-to-green.md) |
 | Several agents work at once | [Parallel Agent Development](workflows/02-parallel-agent-development.md) and [Git Worktree Agent Lanes](workflows/35-git-worktree-agent-lanes.md) |
@@ -32,7 +33,7 @@ gh skill install Richicinschi/awesome-agent-workflows --all --agent universal --
 | You want to install a skill or an MCP server | [MCP and Tool Integration Review](workflows/37-mcp-tool-integration-review.md) |
 | You are about to make a repository public | [Secrets and Config Audit](workflows/38-secrets-config-audit.md) |
 
-**Where this comes from.** The first version was generated in about an hour in June 2026. In October, 14 cards were rewritten from real work, with Claude's help, and each of them says what happened. 13 of them count as field-tested. The other cards are 2 candidates and 26 drafts, and they say so. All of them are in the [catalog](docs/WORKFLOW-CATALOG.md).
+**Where this comes from.** The first version was generated in about an hour in June 2026. In October, 14 cards were rewritten from real work, with Claude's help, and each of them says what happened. 13 of them count as field-tested, and a new one joined them in December. The other cards are 2 candidates and 25 drafts, and they say so. All of them are in the [catalog](docs/WORKFLOW-CATALOG.md).
 
 ## Quick start
 
@@ -111,13 +112,14 @@ The skills are generated from the cards by `scripts/build_skills.py`, so the car
 
 ## Workflow library
 
-The 13 field-tested cards:
+The 14 field-tested cards:
 
 - [Spec → Plan → Implementation](workflows/01-spec-to-plan.md): drill a vague request into a decision-resolved spec before any code.
 - [Agent Task Contract and Scope Box](workflows/12-agent-task-contract.md): delegate with goal, scope, non-goals, verification and stop conditions.
 - [Parallel Agent Development](workflows/02-parallel-agent-development.md): split work across agents without them colliding.
 - [Git Worktree Agent Lanes](workflows/35-git-worktree-agent-lanes.md): one lane per agent, shared surfaces changed only through worktrees.
 - [Fresh-Context Code Review](workflows/04-fresh-context-code-review.md): one independent review, handed the raw files instead of the author's summary.
+- [Blind Press](workflows/06-browser-qa.md): someone who did not build the page presses everything, before and after the mend.
 - [Regression-Test-First Bug Fix](workflows/13-regression-test-first-bugfix.md): prove the test fails before the fix.
 - [CI Red-to-Green Reproducer](workflows/19-ci-red-to-green.md): trust counts against a baseline, not the colour of the check.
 - [Long-Running Task Checkpoint](workflows/40-long-running-task-checkpoint.md): run long jobs where the logs survive and silence is an alarm.
