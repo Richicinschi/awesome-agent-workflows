@@ -331,7 +331,7 @@ h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1;letter-spacing:-.035em;fon
     const kept = match.length - hits.length;
     list.innerHTML = hits.map(card).join('');
     $('empty').hidden = match.length > 0;
-    $('drafts').hidden = state.status.has('draft') || !(kept || state.drafts);
+    $('drafts').hidden = state.status.has('draft') || !match.some(it => it.status === 'draft');
     $('drafts').textContent = kept ? 'Show ' + kept + (kept === 1 ? ' draft' : ' drafts') : 'Hide drafts';
     $('shown').textContent = hits.length === data.length
       ? 'Showing all ' + data.length + ' workflows. Field-tested first, then by card number.'

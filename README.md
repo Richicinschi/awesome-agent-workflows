@@ -26,7 +26,7 @@ Put the cards into Claude Code:
 | You want to install a skill or an MCP server | [MCP and Tool Integration Review](workflows/37-mcp-tool-integration-review.md) |
 | You are about to make a repository public | [Secrets and Config Audit](workflows/38-secrets-config-audit.md) |
 
-**Where this comes from.** The first version was generated in about an hour in June 2026. In October, 13 cards were rewritten from real work, with Claude's help, and each of them says what happened. The other cards are 2 candidates and 26 drafts, and they say so. All of them are in the [catalog](docs/WORKFLOW-CATALOG.md).
+**Where this comes from.** The first version was generated in about an hour in June 2026. In October, 14 cards were rewritten from real work, with Claude's help, and each of them says what happened. 13 of them count as field-tested. The other cards are 2 candidates and 26 drafts, and they say so. All of them are in the [catalog](docs/WORKFLOW-CATALOG.md).
 
 ## Quick start
 

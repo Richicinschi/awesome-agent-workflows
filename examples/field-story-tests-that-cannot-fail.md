@@ -24,7 +24,7 @@ The same shape showed up in an unrelated Python repository: **1,029 green tests 
 
 ## What evidence revealed the issue
 
-The suite found none of these. Reviewers did, by deleting one line of production code and looking whether a test went red. After the repair the same deletions were made again: the clamp and both terms of the total each turned a test red. The floor was dead code, so it was removed.
+The suite found none of the four. Reviewers did, by deleting one line of production code and looking whether a test went red. After the repair the same deletions were made again: the clamp and both terms of the total each turned a test red. The floor was dead code, so it was removed.
 
 The Python case was caught by asking an old, recorded result to reproduce exactly. It did not, and the gap led to the unit mismatch. The fix brought the recorded result back.
 
@@ -44,7 +44,12 @@ The Python case was caught by asking an old, recorded result to reproduce exactl
 
 ## Correction
 
-Until December 2026 this page counted eight cases. We went back to the review records of that branch and two did not hold. One test would have failed at once, so it was never green. The other was a mistake somebody could have made, and nobody did. Two more had been stopped before they reached the suite, and the page now says so.
+Until December 2026 this page counted eight cases. We went back to the review records of that branch, and two of the eight did not hold:
+
+- **A migration test whose fixture named exercises that do not exist.** It expected 20 points and would have read 0, so it would have failed at once. It was never a green test.
+- **A test re-aimed by editing its expected numbers.** That was a risk somebody noted. That test was rewritten properly instead.
+
+Two more had been stopped before they reached the suite, and the page now says so. These are the cases this page tells, not a count of everything found on that branch.
 
 ## Lesson
 
