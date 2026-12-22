@@ -52,7 +52,7 @@ Start with [`templates/agent-brief.md`](templates/agent-brief.md), then browse t
 
 ## Install as agent skills
 
-The field-tested and candidate cards also ship as skills, so your agent can follow a workflow without you pasting it.
+The field-tested cards also ship as skills, so your agent can follow a workflow without you pasting it.
 
 **Claude Code** (2.1.275 or later):
 

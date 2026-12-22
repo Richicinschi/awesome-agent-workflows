@@ -1,0 +1,16 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">Three lanes of work meeting at one check</title>
+  <rect width="1024" height="1024" fill="#121A3A"/>
+  <g stroke="#93C5FD" stroke-width="44" stroke-linecap="round">
+    <path d="M250 270H400C500 270 520 400 580 450"/>
+    <path d="M250 512H500"/>
+    <path d="M250 754H400C500 754 520 624 580 574"/>
+  </g>
+  <g fill="#93C5FD">
+    <circle cx="220" cy="270" r="62"/>
+    <circle cx="220" cy="512" r="62"/>
+    <circle cx="220" cy="754" r="62"/>
+  </g>
+  <circle cx="696" cy="512" r="204" fill="#22C55E"/>
+  <path d="M604 516L670 584L796 446" stroke="#0B1020" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

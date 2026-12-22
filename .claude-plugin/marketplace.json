@@ -9,7 +9,7 @@
     {
       "name": "agent-workflows",
       "source": "./plugin",
-      "description": "Field-tested and candidate workflow cards as skills: parallel agents, worktree lanes, task contracts, fresh-context review, regression-test-first fixes, CI red-to-green, handoffs and more.",
+      "description": "Field-tested workflow cards as skills: parallel agents, worktree lanes, task contracts, fresh-context review, regression-test-first fixes, CI red-to-green, handoffs and more.",
       "category": "development",
       "tags": ["workflows", "verification", "parallel-agents", "code-review", "testing"]
     }

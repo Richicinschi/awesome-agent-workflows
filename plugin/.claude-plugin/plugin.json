@@ -1,7 +1,8 @@
 {
   "name": "agent-workflows",
-  "version": "0.4.0",
-  "description": "Field-tested workflows for coding agents as skills: scope boxes, verification gates, fresh-context review and parallel-agent hygiene.",
+  "displayName": "Agent Workflows",
+  "version": "0.5.0",
+  "description": "Field-tested workflows for coding agents, as skills: scope a task, plan it, run agents in parallel, review with fresh eyes, prove a fix, and hand off a long session.",
   "author": {
     "name": "Richicinschi",
     "url": "https://github.com/Richicinschi"
@@ -9,5 +10,13 @@
   "homepage": "https://github.com/Richicinschi/awesome-agent-workflows",
   "repository": "https://github.com/Richicinschi/awesome-agent-workflows",
   "license": "MIT",
-  "keywords": ["workflows", "verification", "parallel-agents", "code-review", "testing"]
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://github.com/Richicinschi/awesome-agent-workflows/issues",
+  "keywords": [
+    "workflows",
+    "verification",
+    "parallel-agents",
+    "code-review",
+    "testing"
+  ]
 }

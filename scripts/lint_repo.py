@@ -21,6 +21,8 @@ REQUIRED = [
     "docs/launch/GROWTH-PLAN.md",
     "templates/agent-brief.md",
     "templates/workflow-card.md",
+    "plugin/README.md",
+    "plugin/LICENSE",
 ]
 
 LOCAL_LINK = re.compile(r"\[[^\]]+\]\((?!https?://|mailto:|#)([^)]+)\)")
@@ -114,11 +116,25 @@ def check_skills() -> None:
         fail(f"plugin skills out of date ({', '.join(stale)}): run python3 scripts/build_skills.py")
 
 
+def check_plugin_folder() -> None:
+    """The plugin directory shows plugin/README.md as the listing: its table names every shipped skill and no other."""
+    from build_skills import render_all
+
+    text = (ROOT / "plugin" / "README.md").read_text(encoding="utf-8")
+    listed = set(re.findall(r"^\| `([a-z0-9-]+)` \|", text, re.MULTILINE))
+    wrong = sorted(listed ^ set(render_all()))
+    if wrong:
+        fail(f"plugin/README.md skill table differs from the shipped skills: {wrong}")
+    if (ROOT / "plugin" / "LICENSE").read_text(encoding="utf-8") != (ROOT / "LICENSE").read_text(encoding="utf-8"):
+        fail("plugin/LICENSE differs from LICENSE")
+
+
 def main() -> None:
     check_required_files()
     check_catalog()
     check_status()
     check_skills()
+    check_plugin_folder()
     check_placeholders()
     check_local_links()
     print("repo hygiene check passed")
