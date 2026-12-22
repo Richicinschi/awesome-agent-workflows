@@ -2,6 +2,8 @@
 
 Use workflow cards as reusable task prompts for terminal-native coding work.
 
+To load the workflows as skills instead of pasting them, see [Install as agent skills](../../README.md#install-as-agent-skills).
+
 ## Best starting workflows
 
 - Good fit for repo operations and structured handoffs.

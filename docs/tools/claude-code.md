@@ -2,6 +2,8 @@
 
 Paste the workflow into the Claude Code session before asking for implementation. Keep repository paths and verification commands explicit.
 
+To load the workflows as skills instead of pasting them, see [Install as agent skills](../../README.md#install-as-agent-skills).
+
 ## Best starting workflows
 
 - Use workflow cards as task briefs.

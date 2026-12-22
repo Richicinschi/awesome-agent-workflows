@@ -2,6 +2,8 @@
 
 Use workflow cards as the task instruction for a bounded Codex run. Include branch, allowed files, and exact verification commands.
 
+To load the workflows as skills instead of pasting them, see [Install as agent skills](../../README.md#install-as-agent-skills).
+
 ## Best starting workflows
 
 - Great fit for implementation, debugging, and test-driven loops.
