@@ -23,6 +23,7 @@ Or call a skill by name, for example `/agent-workflows:fresh-context-code-review
 | `parallel-agent-development` | Split work across several agents without them editing the same files |
 | `git-worktree-agent-lanes` | Give each agent its own worktree and branch in one repository |
 | `fresh-context-code-review` | One review by a reader who never saw the author's reasoning |
+| `browser-runtime-qa` | A finished web page pressed by an agent that did not build it, then mended and pressed again |
 | `regression-test-first-bugfix` | A test that is red before the fix and green after it |
 | `ci-red-to-green` | Reproduce a CI failure, name the cause, and compare the counts with a baseline |
 | `long-running-task-checkpoint` | Run long jobs so that they outlive the session, with logs and a clean stop |
@@ -38,7 +39,7 @@ The plugin holds text only: no scripts, no hooks, no MCP server. It has no serve
 
 - **Runs:** commands in your project, such as git, your tests, your build and your own long jobs. `mcp-tool-integration-review` may run a security scanner that you have or choose to install, and some scanners offer a paid check: it is yours to choose.
 - **Sends:** your own work to your own git server. `context-compaction-handoff` and `git-worktree-agent-lanes` have Claude push branches. The first can also open a pull request and delete merged branches that the session made. Nothing goes to us.
-- **Fetches:** `research-brief` reads sources on the web. `mcp-tool-integration-review` reads the code, licence and dates of the tool you are checking. The git skills fetch from your own git server.
+- **Fetches:** `research-brief` reads sources on the web. `mcp-tool-integration-review` reads the code, licence and dates of the tool you are checking. The git skills fetch from your own git server. `browser-runtime-qa` opens the page you name in a browser you already have, and sends its test form with invented names.
 - **Your files:** `agent-memory-hygiene-review` and `context-compaction-handoff` change memory and state files in your project that you name. Both say never to read or change Claude's own memory, chat history or profile of you.
 
 The links in the skills lead to the full cards on GitHub, for you to read.

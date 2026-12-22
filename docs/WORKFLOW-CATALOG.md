@@ -6,6 +6,7 @@ This catalog helps you choose the right workflow before handing real work to an 
 - Bug fix: `13`, `14`, then `03`.
 - CI failure: `19`.
 - Flaky tests: `20`.
+- Finished web page: `06`.
 - Merge review: `16` then `04`.
 - Security/public release: `05`, `38`, then `07`.
 - Long-running or interrupted work: `40` and `36`.
@@ -92,7 +93,7 @@ This catalog helps you choose the right workflow before handing real work to an 
 - [`10` Repo Growth Launch](../workflows/10-repo-growth-launch.md) — A public repository needs useful packaging and launch readiness. · *candidate*
 
 ### QA
-- [`06` Browser Runtime QA](../workflows/06-browser-qa.md) — A browser app, page, or automation flow needs validation. · *draft*
+- [`06` Blind Press: Browser QA by Someone Who Did Not Build It](../workflows/06-browser-qa.md) — A web page or app is finished and a person is about to see it for the first time. · **field-tested**
 
 ## Risk levels
 
