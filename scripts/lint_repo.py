@@ -126,11 +126,12 @@ def check_plugin_folder() -> None:
     wrong = sorted(listed ^ set(shipped))
     if wrong:
         fail(f"plugin/README.md skill table differs from the shipped skills: {wrong}")
-    # The one kind of web link a skill may hold: a card, as "is told in [Card](...)", for people to read.
-    story = re.compile(r"\b(?:told in|is in) \[[^\]]+\]\(https://github\.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/[^)]+\)")
+    # The web addresses a skill may hold, for people to read: its own card in the status line, and a card's
+    # story, as "is told in [Card](...)".
+    story = re.compile(r"(?:\btold in \[[^\]]+\]\(|^Status: .*: )https://github\.com/Richicinschi/awesome-agent-workflows/blob/main/workflows/[\w.-]+", re.MULTILINE)
     for skill, body in shipped.items():
-        if "](http" in story.sub("", body):
-            fail(f"{skill}: a skill links to a web page an agent could take instructions from")
+        if "http" in story.sub("", body):
+            fail(f"{skill}: a skill holds a web address an agent could take instructions from")
     if (ROOT / "plugin" / "LICENSE").read_text(encoding="utf-8") != (ROOT / "LICENSE").read_text(encoding="utf-8"):
         fail("plugin/LICENSE differs from LICENSE")
 

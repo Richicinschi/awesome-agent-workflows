@@ -9,4 +9,4 @@ Highlights:
 - The plugin folder has its own README, which says what each skill is for and what it runs, sends and fetches, and its own licence file and icon.
 - A skill that builds on another one names that skill instead of a web page.
 - [Context Compaction and Handoff](../../workflows/36-context-compaction-handoff.md) no longer archives chat transcripts, and [Agent Memory Hygiene Review](../../workflows/32-agent-memory-hygiene-review.md) says that it works only on memory files in your project, never on the assistant's own memory.
-- The lint holds the plugin's README to the skills it ships, and allows no web link in a skill but the links to a card's story.
+- The lint holds the plugin's README to the skills it ships, and allows no web address in a skill but the links to its own card and to a card's story.

@@ -80,7 +80,7 @@ Report:
 
 ## Human gate
 
-The human approves any deletion or redaction of a memory, any change to user-profile facts or to a standing rule they gave, and every retention decision about sensitive content. Moving an entry to the vault with a pointer needs no approval, because nothing is lost.
+The human approves any deletion or redaction of a memory, any change to facts about the user in those files or to a standing rule they gave, and every retention decision about sensitive content. Moving an entry to the vault with a pointer needs no approval, because nothing is lost.
 
 ## Field notes
 
