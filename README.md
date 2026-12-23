@@ -144,6 +144,7 @@ Use the same workflows with different agents:
 - [Gemini CLI](docs/tools/gemini-cli.md)
 - [GitHub Copilot CLI](docs/tools/copilot-cli.md)
 - [Local/self-hosted agents](docs/tools/local-agents.md)
+- [LazyMind Skill → Workflow](docs/tools/lazymind.md)
 - [Agent tool comparison matrix](docs/tools/comparison-matrix.md)
 
 ## Worked examples
