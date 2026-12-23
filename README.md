@@ -142,6 +142,7 @@ Use the same workflows with different agents:
 - [Aider](docs/tools/aider.md)
 - [OpenCode](docs/tools/opencode.md)
 - [Gemini CLI](docs/tools/gemini-cli.md)
+- [GitHub Copilot CLI](docs/tools/copilot-cli.md)
 - [Local/self-hosted agents](docs/tools/local-agents.md)
 - [Agent tool comparison matrix](docs/tools/comparison-matrix.md)
 
