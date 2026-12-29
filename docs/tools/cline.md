@@ -43,7 +43,7 @@ Cline can inspect and search the workspace, edit files, and run terminal command
 - One-shot prompts run in yolo mode by default. Do not assume a bare `cline "…"` invocation will pause before tool use.
 - `--yolo` explicitly skips tool approval prompts and is intended only for environments where unattended changes are acceptable.
 
-For shared or sensitive repositories, start in Plan mode. Review the proposed plan, then switch to Act mode only after you approve the scope. Keep command and file-edit approvals enabled unless the workspace is isolated and disposable. Do not put secrets in prompts or ask the agent to print environment variables.
+For shared or sensitive repositories, start in Plan mode. Review the proposed plan, then switch to Act mode only after you approve the scope. Keep command and file-edit approvals enabled unless the workspace is isolated and disposable. The CLI does not provide a built-in shell-command allow/deny list; if you need to block specific commands, configure a Cline `PreToolUse` hook. Do not put secrets in prompts or ask the agent to print environment variables.
 
 Useful CLI options include:
 
@@ -110,6 +110,6 @@ Stop and ask if the task requires broader access or scope.
 ## Official references
 
 - [Cline CLI overview](https://docs.cline.bot/cli/overview)
-- [Cline CLI reference](https://docs.cline.bot/cli/reference)
+- [Cline CLI reference](https://docs.cline.bot/cli/cli-reference)
 - [Cline tool reference](https://docs.cline.bot/tools-reference/all-cline-tools)
 - [Cline CLI source and installation instructions](https://github.com/cline/cline/tree/main/apps/cli)
